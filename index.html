@@ -1,309 +1,814 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cardón Estudio · Diseño web para negocios de Canarias</title>
-<meta name="description" content="Webs claras, rápidas y fáciles de encontrar para peluquerías, cafeterías, talleres, centros de estética y profesionales de Canarias. Webs que echan raíces.">
-<meta name="theme-color" content="#F7F4EE">
+<script>(function(d){d.classList.add('js');try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('con-intro')}catch(e){}})(document.documentElement)</script>
+<title>Cardón Estudio</title>
+<meta name="claude:search" content="Web de Cardón Estudio, un estudio que hace páginas web para negocios locales de Tenerife. Enseña webs de ejemplo en marcos de navegador y móvil, precios cerrados, una app de caja diaria, el proceso de trabajo y un formulario que prepara un mensaje de WhatsApp para pedir presupuesto. Diseño limpio en blanco y verde oscuro, tipo web de agencia.">
+<meta name="description" content="Páginas web para barberías, cafeterías, talleres y negocios de Tenerife. Desde 50 €, listas en unas dos semanas, pensadas para el móvil y con mantenimiento mensual de 20 €.">
+<meta property="og:title" content="Cardón Estudio · Páginas web para negocios de Tenerife">
+<meta property="og:description" content="Desde 50 €, listas en unas dos semanas y pensadas para el móvil.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Cardón Estudio · Webs que echan raíces">
-<meta property="og:description" content="Diseño web para negocios locales de Canarias: reservas, WhatsApp y Google Maps, sin tecnicismos.">
-<meta property="og:locale" content="es_ES">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:url" content="https://cardon-estudio.github.io/">
+<link rel="canonical" href="https://cardon-estudio.github.io/">
+<meta name="theme-color" content="#16402C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2316402C'/%3E%3Cg fill='%23fff'%3E%3Crect x='12' y='32' width='8' height='20' rx='4'/%3E%3Crect x='24' y='20' width='8' height='32' rx='4'/%3E%3Crect x='36' y='12' width='8' height='40' rx='4'/%3E%3C/g%3E%3Ccircle cx='50' cy='20' r='5' fill='%23F5B83D'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&amp;family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&amp;family=DM+Serif+Display:ital@1&amp;family=Cormorant+Garamond:ital@0;1&amp;family=Barlow+Condensed:ital,wght@1,800&amp;family=Plus+Jakarta+Sans:wght@800&amp;family=Archivo:wght@900&amp;text=ELRISCO.LaRecovAestéticTlrsAtlánoFiNgN%E2%97%8F%20&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/cardon.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Archivo:wdth,wght@75..100,600;75..100,700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Cardón Estudio","description":"Diseño y mantenimiento de páginas web para negocios locales.","areaServed":{"@type":"AdministrativeArea","name":"Tenerife"},"knowsLanguage":"es","telephone":"+34689888761","serviceType":["Diseño web","Mantenimiento web","SEO local"]}</script>
+<style>
+/* FICHA DEL CONCEPTO
+   Idea: webs que echan raíces; un negocio de aquí crece en internet como un cardón en el malpaís.
+   Estrella: en "Cómo trabajamos" un cardón crece tallo a tallo con cada paso y florece al publicar.
+   Verbo: crecer desde la base (titulares que suben, botones que se llenan de abajo arriba, gráficas que brotan).
+   Captura: el cardón en flor junto a "Publicada en tucafeteria.com".
+   VOICE: estudio serio y cercano; frases cortas, precios a la vista.
+   IDEA: la web se vende enseñando webs: cada pantalla muestra una web funcionando.
+   PICTURE: marcos de navegador y móvil con webs de ejemplo en HTML vivo, grandes.
+   COLOUR+TYPE: blanco, verde cardón profundo dominante, amarillo flor como único acento; Inter Tight + Inter.
+   LAYOUT: rejilla de 12 en 1200px, una sección por pantalla, bordes iguales; una banda verde (precios). */
+:root{color-scheme:light dark;
+  --bg:light-dark(#FFFFFF,#0E1310);--paper:light-dark(#F3F4F1,#161C18);--ink:light-dark(#0F1512,#EDF1EE);
+  --muted:light-dark(#525B56,#A5AEA8);--faint:light-dark(#C9CEC9,#3A433E);--line:light-dark(#E2E4DF,#28302B);
+  --green:light-dark(#16402C,#1C4A34);--monte:#0C2A1C;--arena:light-dark(#EDE5D5,#1A1F1B);--green-2:light-dark(#22603F,#8CCBA6);--sun:#F5B83D;
+  --d:"Inter Tight",Inter,system-ui,sans-serif;--b:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.23,1,.32,1);--eio:cubic-bezier(.77,0,.175,1);--r:10px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--b);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--d);font-weight:600;letter-spacing:-.025em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4vw,52px)}h3{font-size:22px;letter-spacing:-.015em}
+p{margin:0}a{color:inherit}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding-inline:max(5vw,20px)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:var(--r);border:0;background:var(--green);color:#fff;font:600 16px var(--b);text-decoration:none;cursor:pointer;transition:transform .15s var(--ease),background-color .2s}
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--flood,#0A2C1D);transform:scaleY(0);transform-origin:bottom;transition:transform .4s var(--ease)}
+.btn:hover::after{transform:scaleY(1)}.btn:active{transform:scale(.97);transition-duration:.12s}
+.btn.sun{background:var(--sun);color:#1B1405;--flood:#FFD27A}
+.link{font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;background:linear-gradient(currentColor 0 0) 0 calc(100% - 10px)/0 1.5px no-repeat;transition:background-size .3s var(--ease)}
+.link:hover{background-size:100% 1.5px}.link span{transition:transform .25s var(--ease)}.link:hover span{transform:translateX(3px)}
+.sec{min-height:calc(100svh - 64px);padding-block:clamp(72px,9vh,112px);border-top:1px solid var(--line)}
+.lead{font-size:clamp(18px,1.6vw,20px);color:var(--muted);max-width:52ch}
+.dm{font:600 11px var(--b);letter-spacing:.02em;background:var(--sun);color:#1B1405;padding:3px 8px;border-radius:99px}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+[data-enter]>*{animation:up .8s var(--ease) both}[data-enter]>*:nth-child(2){animation-delay:.12s}[data-enter]>*:nth-child(3){animation-delay:.24s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
+<a href="#contenido" class="saltar">Saltar al contenido</a>
+<style>
+:root.con-intro{--d0:1.35s}
+.intro{display:none}
+.con-intro .intro{display:grid;place-items:center;position:fixed;inset:0;z-index:100;background:var(--monte);color:#F4F1E8;animation:telon .8s var(--eio) 1.3s both;pointer-events:none}
+@keyframes telon{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 100% 0);visibility:hidden}}
+.intro div{display:flex;align-items:flex-end;gap:16px}
+.intro svg{width:72px;height:72px;overflow:visible}
+.intro .t{transform-box:fill-box;transform-origin:50% 100%;animation:brota .7s var(--ease) both}
+.intro .t:nth-child(2){animation-delay:.1s}.intro .t:nth-child(3){animation-delay:.2s}.intro .t:nth-child(4){animation-delay:.3s}
+.intro circle{transform-box:fill-box;transform-origin:center;animation:flor .6s cubic-bezier(.34,1.56,.64,1) .7s both}
+.intro span{font:700 56px/1 var(--d);letter-spacing:-.05em;display:inline-block;overflow:hidden;padding-bottom:6px}
+.intro span b{display:inline-block;font-weight:700;animation:sube .8s var(--ease) .35s both}
+@keyframes brota{from{transform:scaleY(0)}to{transform:none}}
+@keyframes flor{from{transform:scale(0)}to{transform:none}}
+</style>
+<div class="intro" aria-hidden="true"><div><svg viewBox="0 0 64 64"><g fill="#8CCBA6"><rect class="t" x="4" y="34" width="11" height="30" rx="5.5"/><rect class="t" x="19" y="20" width="11" height="44" rx="5.5"/><rect class="t" x="34" y="4" width="11" height="60" rx="5.5"/><rect class="t" x="49" y="24" width="11" height="40" rx="5.5"/></g><circle cx="56" cy="10" r="6" fill="#F5B83D"/></svg><span><b>cardón</b></span></div></div>
 
-<header class="cabecera" id="cabecera">
-  <div class="contenedor">
-    <a class="logo" href="#inicio" aria-label="Cardón Estudio, inicio">
-      <svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34"><rect x="3" y="12" width="7" height="20" rx="3.5" fill="#4A6B4F"/><rect x="13.5" y="4" width="7" height="28" rx="3.5" fill="#4A6B4F"/><rect x="24" y="16" width="7" height="16" rx="3.5" fill="#4A6B4F"/><circle cx="27.5" cy="8" r="3.5" fill="#B5532F"/></svg>
-      <span>Cardón Estudio</span>
+<style>
+.saltar{position:fixed;left:12px;top:-60px;z-index:50;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:8px;font-weight:600}
+.saltar:focus{top:12px}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 100%,transparent);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:32px;height:64px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 21px var(--d);letter-spacing:-.03em;margin-right:auto;min-height:44px}
+.marca svg{width:28px;height:28px}
+.menu{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.menu a{text-decoration:none;font-weight:500;font-size:15px;color:var(--muted);display:inline-flex;min-height:44px;align-items:center;background:linear-gradient(var(--ink) 0 0) 0 calc(100% - 10px)/0 1.5px no-repeat;transition:background-size .3s var(--ease),color .2s}
+.menu a:hover{color:var(--ink);background-size:100% 1.5px}
+.top .btn{min-height:44px;padding:0 18px;font-size:15px}
+.top{transition:background-color .4s,border-color .4s,box-shadow .3s}
+.top.osc{background:var(--monte);border-color:rgba(255,255,255,.08)}
+.top.osc .marca{color:#F4F1E8}.top.osc .menu a{color:#B9CCC0}.top.osc .menu a:hover{color:#fff;background-image:linear-gradient(#fff 0 0)}
+.top.osc .btn{background:var(--sun);color:#1B1405;--flood:#FFD27A}
+.top.osc .abrir{background:transparent;color:#F4F1E8;border-color:rgba(255,255,255,.25)}
+.abrir{display:none;min-height:44px;min-width:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:var(--r);font:600 15px var(--b);padding:0 14px;cursor:pointer}
+@media (max-width:860px){.menu,.top .btn{display:none}.abrir{display:inline-flex;align-items:center}
+  .top.on .menu{display:flex;flex-direction:column;gap:4px;position:fixed;inset:64px 0 0;background:var(--bg);padding:24px max(5vw,20px)}
+  .top.on .menu a{font:600 30px var(--d);color:var(--ink);min-height:56px}}
+</style>
+<header class="top osc" id="top">
+  <div class="wrap">
+    <a class="marca" href="#inicio" aria-label="Cardón Estudio, inicio">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#16402C"/><g fill="#fff"><rect x="12" y="32" width="8" height="20" rx="4"/><rect x="24" y="20" width="8" height="32" rx="4"/><rect x="36" y="12" width="8" height="40" rx="4"/></g><circle cx="50" cy="20" r="5" fill="#F5B83D"/></svg>
+      cardón
     </a>
-    <button class="boton-menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
-      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
-    <nav class="menu" id="menu" aria-label="Principal">
-      <a href="#servicios">Qué hago</a>
-      <a href="#modelos">Modelos</a>
-      <a href="#proceso">Cómo trabajo</a>
-      <a href="#precios">Precios</a>
-      <a href="#preguntas">Dudas</a>
-      <a class="boton" href="#contacto">Pide tu web</a>
+    <nav aria-label="Principal">
+      <ul class="menu" id="menu">
+        <li><a href="#ejemplos">Ejemplos</a></li>
+        <li><a href="#precios">Precios</a></li>
+        <li><a href="#caja">Caja diaria</a></li>
+        <li><a href="#proceso">Cómo trabajamos</a></li>
+      </ul>
     </nav>
+    <a class="btn" href="#presupuesto">Pedir presupuesto</a>
+    <button class="abrir" id="abrir" aria-expanded="false" aria-controls="menu">Menú</button>
   </div>
 </header>
 
-<main>
-
-<section class="portada" id="inicio">
-  <div class="contenedor">
-    <div>
-      <a class="sello" href="#precios"><i></i>Tu web desde 50 € · lista en 24-48 horas</a>
-      <h1>Webs que echan <em>raíces.</em></h1>
-      <p class="entradilla">El cardón crece donde casi no crece nada. Yo hago lo mismo con tu negocio en internet: una web clara, rápida y fácil de encontrar, para que te escriban más clientes.</p>
-      <div class="acciones">
-        <a class="boton boton-principal" href="#contacto">Quiero mi web</a>
-        <a class="boton boton-secundario" href="#modelos">Ver modelos</a>
+<main id="contenido">
+<style>
+@property --b-bg{syntax:'<color>';inherits:true;initial-value:#141210}
+@property --b-ink{syntax:'<color>';inherits:true;initial-value:#F7F1EA}
+@property --b-mut{syntax:'<color>';inherits:true;initial-value:#B8AEA2}
+@property --b-acc{syntax:'<color>';inherits:true;initial-value:#E7B46A}
+@property --b-line{syntax:'<color>';inherits:true;initial-value:#2E2A26}
+@property --b-bar{syntax:'<color>';inherits:true;initial-value:#24211E}
+.hero{min-height:calc(100svh - 64px);display:flex;flex-direction:column;padding-top:clamp(40px,7vh,80px);overflow:hidden;background:var(--monte);color:#F4F1E8;position:relative}
+.hero::before{content:"";position:absolute;inset:auto -10% -30% 40%;height:80%;background:radial-gradient(closest-side,rgba(245,184,61,.16),transparent);pointer-events:none}
+.hero-txt{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:end;position:relative}
+.hero h1{font-size:clamp(40px,5.6vw,80px);letter-spacing:-.04em;line-height:1;color:#F7F4EC}
+.hero h1 em{font-style:normal;color:var(--sun)}
+.js .hero h1{visibility:hidden}.js .hero h1.listo{visibility:visible}
+.hero h1 .m{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.hero h1 .m>span{display:inline-block;animation:sube 1s var(--ease) both;animation-delay:calc(var(--i)*70ms + var(--d0,0s) + 80ms)}
+.hero .lead{color:#B9CCC0}
+.hero .side{display:grid;gap:24px;justify-items:start}
+.hero .btn{background:var(--sun);color:#1B1405;--flood:#FFD27A}
+.hero .link{color:#F4F1E8}
+.hero-txt>*{animation:up .8s var(--ease) both;animation-delay:var(--d0,0s)}.hero-txt>*:nth-child(2){animation-delay:calc(var(--d0,0s) + .15s)}
+@keyframes sube{from{transform:translateY(105%)}to{transform:none}}
+@keyframes abre{from{opacity:0;transform:translateY(48px) scale(.965)}to{opacity:1;transform:none}}
+.acc{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.marco{margin-top:clamp(28px,4vh,48px);flex:1;display:flex;flex-direction:column;padding-inline:calc(max(5vw,20px) + max(0px,(100vw - 1200px)/2));animation:abre 1.2s var(--ease) both;animation-delay:calc(var(--d0,0s) + .45s);position:relative}
+.cambia{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:14px;font-size:14px;color:#B9CCC0}
+.cambia span{margin-right:6px}
+@media (max-width:600px){.cambia span{flex-basis:100%;margin-bottom:4px}}
+.cambia button{min-height:40px;padding:0 16px;border-radius:99px;border:1px solid rgba(255,255,255,.18);background:transparent;color:#F4F1E8;font:600 14px var(--b);cursor:pointer;transition:background-color .25s,color .25s,border-color .25s,transform .12s}
+.cambia button:hover{border-color:rgba(255,255,255,.5)}.cambia button:active{transform:scale(.97)}
+.cambia button[aria-pressed=true]{background:#F4F1E8;color:#0C2A1C;border-color:#F4F1E8}
+.browser{flex:1;position:relative;border-radius:14px 14px 0 0;overflow:hidden;background:var(--b-bg);min-height:clamp(360px,50vh,580px);display:flex;flex-direction:column;box-shadow:0 40px 100px -30px rgba(0,0,0,.6);transition:--b-bg .7s var(--eio),--b-ink .7s var(--eio),--b-mut .7s var(--eio),--b-acc .7s var(--eio),--b-line .7s var(--eio),--b-bar .7s var(--eio)}
+.barra{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;background:var(--b-bar,#24211E);flex:none}
+.barra i{width:10px;height:10px;border-radius:50%;background:color-mix(in srgb,var(--b-mut,#4A4540) 50%,transparent)}
+.url{margin-left:12px;flex:0 1 340px;min-width:0;height:24px;border-radius:6px;background:var(--b-bg,#141210);color:var(--b-mut,#A69C90);font:500 12px var(--b);display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden}
+.barra .dm{margin-left:auto;flex:none}
+.bar{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);color:var(--b-ink);font-family:var(--b);transition:opacity .28s var(--ease),transform .28s var(--ease)}
+.bar.sale{opacity:0;transform:translateY(8px)}
+.bar-a{padding:clamp(24px,3.6vw,52px);display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.bar-a b{font:700 13px var(--b);letter-spacing:.06em;color:var(--b-acc)}
+.bar-a .tt{font:600 clamp(30px,3.6vw,54px)/1 var(--b-font,var(--d));letter-spacing:-.035em;color:var(--b-ink);max-width:12ch}
+.bar-a p{color:var(--b-mut);font-size:15px}
+.bar-btn{align-self:start;background:var(--b-acc);color:var(--b-bg);font-weight:600;font-size:15px;padding:12px 18px;border-radius:8px;transition:transform .2s var(--ease),box-shadow .4s}
+.bar-btn.pulsa{transform:scale(.96);box-shadow:0 0 0 8px color-mix(in srgb,var(--b-acc) 22%,transparent)}
+.bar-b{display:grid;grid-template-rows:auto 1fr;border-left:1px solid var(--b-line)}
+.foto{min-height:clamp(150px,22vh,230px);border-bottom:1px solid var(--b-line);padding:clamp(18px,2.6vw,32px);display:grid;align-content:start;gap:16px}
+.pn-h{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--b-mut)}
+.barberos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.bb{border:1px solid var(--b-line);border-radius:10px;padding:14px;display:grid;gap:4px;font-size:14px}
+.bb i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:600 14px var(--b);font-style:normal;background:color-mix(in srgb,var(--b-ink) 10%,transparent);color:var(--b-ink);margin-bottom:6px}
+.bb small{color:var(--b-mut);font-size:12px}
+.bb.sel{border-color:var(--b-acc)}.bb.sel i{background:var(--b-acc);color:var(--b-bg)}
+.menu-dia{display:grid;gap:0}
+.menu-dia div{display:grid;grid-template-columns:90px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--b-line);font-size:15px}
+.menu-dia span:first-child{color:var(--b-mut);font-size:13px;padding-top:2px}
+.pasos-t{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;position:relative}
+.pasos-t div{display:grid;gap:8px;font-size:14px;padding-top:22px;position:relative}
+.pasos-t div::before{content:"";position:absolute;top:6px;left:0;right:0;height:2px;background:var(--b-line)}
+.pasos-t div.hecho::before,.pasos-t div.ya::before{background:var(--b-acc)}
+.pasos-t i{position:absolute;top:0;left:0;width:14px;height:14px;border-radius:50%;background:var(--b-bg);border:2px solid var(--b-line)}
+.pasos-t .hecho i{background:var(--b-acc);border-color:var(--b-acc)}
+.pasos-t .ya i{border-color:var(--b-acc);box-shadow:0 0 0 0 color-mix(in srgb,var(--b-acc) 50%,transparent);animation:latido 2s ease-out infinite}
+@keyframes latido{to{box-shadow:0 0 0 10px transparent}}
+.pasos-t small{color:var(--b-mut);font-size:12px}
+.coche{display:flex;justify-content:space-between;font-size:15px}.coche span:last-child{color:var(--b-mut)}
+.bar-b .in{padding:clamp(18px,2.6vw,36px);display:grid;align-content:start;gap:18px}
+.srv{display:grid}
+.srv div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--b-line);font-size:16px}
+.srv span:last-child{font-variant-numeric:tabular-nums;color:var(--b-acc);white-space:nowrap}
+.huecos{display:flex;flex-wrap:wrap;gap:8px}
+.huecos span{border:1px solid var(--b-line);border-radius:8px;padding:8px 12px;font-size:14px;color:var(--b-ink);transition:background-color .35s,color .35s,border-color .35s,transform .35s var(--ease)}
+.huecos span.si{background:var(--b-ink);color:var(--b-bg);border-color:var(--b-ink);font-weight:600;transform:scale(1.04)}
+.toast{position:absolute;right:20px;bottom:20px;display:flex;align-items:center;gap:10px;background:#fff;color:#14110E;border-radius:12px;padding:12px 16px;font:600 14px var(--b);box-shadow:0 18px 40px -18px rgba(0,0,0,.6);opacity:0;transform:translateY(14px) scale(.96);transition:opacity .4s var(--ease),transform .5s var(--ease);pointer-events:none}
+.toast.on{opacity:1;transform:none}
+.toast i{width:22px;height:22px;border-radius:50%;background:#2E7D4F;display:grid;place-items:center;color:#fff;font-style:normal;font-size:13px}
+@media (max-width:860px){.hero-txt{grid-template-columns:1fr;gap:24px}.bar{grid-template-columns:1fr}.bar-b{border-left:0;border-top:1px solid var(--b-line);grid-row:1}.bar-b .srv{display:none}.foto{min-height:0}.acc .btn{width:100%}}
+</style>
+<section class="hero" id="inicio" aria-labelledby="t-hero">
+  <div class="wrap hero-txt">
+    <h1 id="t-hero">Páginas web para los negocios de Tenerife</h1>
+    <div class="side">
+      <p class="lead">Desde 50 € y lista en unas dos semanas. Con tus horarios, precios, reservas y WhatsApp, pensada para el móvil y para que salgas cuando te buscan en Google.</p>
+      <div class="acc">
+        <a class="btn" href="#presupuesto">Pedir presupuesto</a>
+        <a class="link" href="#ejemplos">Ver webs de ejemplo <span aria-hidden="true">→</span></a>
       </div>
-      <ul class="garantias">
-        <li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Pensada para el móvil</li>
-        <li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Precio cerrado</li>
-        <li><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Nada se publica sin tu visto bueno</li>
+    </div>
+  </div>
+  <div class="marco" id="marco">
+    <div class="cambia" role="group" aria-label="Cambiar la web de ejemplo">
+      <span>Mira cómo quedaría para</span>
+      <button type="button" data-n="0" aria-pressed="true">Barbería</button>
+      <button type="button" data-n="1" aria-pressed="false">Cafetería</button>
+      <button type="button" data-n="2" aria-pressed="false">Taller</button>
+    </div>
+    <div class="browser" id="browser" role="img" aria-label="Web de ejemplo de un negocio ficticio funcionando en un navegador">
+      <div class="barra"><i></i><i></i><i></i><span class="url" id="b-url">barberiaelpuerto.example</span><span class="dm">Demo</span></div>
+      <div class="bar" id="bar">
+        <div class="bar-a">
+          <b id="b-nom">BARBERÍA EL PUERTO</b>
+          <p class="tt" id="b-tit">Corte y barba en Calle La Marina</p>
+          <p id="b-hor">Martes a sábado · 9:00 a 20:00</p>
+          <span class="bar-btn" id="bar-btn">Reservar cita</span>
+        </div>
+        <div class="bar-b">
+          <div class="foto" id="b-foto"></div>
+          <div class="in">
+            <div class="srv" id="b-srv"></div>
+            <div class="huecos" id="huecos"></div>
+          </div>
+        </div>
+      </div>
+      <div class="toast" id="toast" aria-hidden="true"><i>✓</i><span id="toast-t"></span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ej{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start}
+.ej .txt{display:grid;gap:24px;justify-items:start;position:sticky;top:120px}
+.tel-par{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.tel{border-radius:34px;background:#111;padding:10px;aspect-ratio:9/18.5;box-shadow:0 30px 60px -36px rgba(10,30,20,.5);transition:transform .3s var(--ease)}
+.tel:hover{transform:translateY(-2px)}
+.pant{height:100%;border-radius:26px;overflow:hidden;display:flex;flex-direction:column;font-family:var(--b)}
+.vista{flex:1;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.rol{transition:transform 2.6s cubic-bezier(.45,0,.2,1)}
+.tel:hover .rol,.tel.vivo .rol{transform:translateY(var(--y,0px))}
+.pant .st{display:flex;justify-content:space-between;align-items:center;padding:12px 18px 6px;font:600 11px var(--b)}
+.cafe{background:#F6F1E8;color:#2A1D12}
+.cafe .cab{padding:10px 18px 0;display:flex;justify-content:space-between;align-items:center}
+.cafe .cab b{font:700 20px/1 var(--d);letter-spacing:-.03em}
+.cafe .taza{margin:16px 18px;border-radius:14px;background:#2F4A3A;height:30%;display:grid;place-items:end start;padding:16px;color:#F6F1E8;font:600 clamp(18px,2vw,24px)/1.05 var(--d);letter-spacing:-.02em}
+.cafe ul{list-style:none;margin:0 18px;padding:0;display:grid;font-size:14px}
+.cafe li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #E2D8C8}
+.cafe li span:last-child{font-variant-numeric:tabular-nums}
+.p-btn{margin:10px 18px 18px;flex:none;border-radius:12px;padding:13px;text-align:center;font-weight:600;font-size:14px}
+.cafe .p-btn{background:#2F4A3A;color:#fff}
+.taller{background:#F2F2F0;color:#111}
+.taller .franja{background:#D7261E;color:#fff;padding:18px;display:grid;gap:6px}
+.taller .franja b{font:700 22px/1 var(--d);letter-spacing:-.03em}
+.taller .franja small{font-size:13px;opacity:.9}
+.taller .serv{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:16px 18px}
+.taller .serv div{background:#fff;border-radius:10px;padding:12px;font-size:13px;font-weight:600;display:grid;gap:4px}
+.taller .serv small{font-weight:400;color:#555}
+.taller .p-btn{background:#25D366;color:#06301A;display:flex;align-items:center;justify-content:center;gap:8px}
+.taller .p-btn svg{width:18px;height:18px}
+@media (max-width:860px){.ej{grid-template-columns:1fr}.ej .txt{position:static}}
+@media (max-width:480px){.tel-par{gap:12px}.tel{border-radius:26px;padding:7px}.pant{border-radius:20px}.cafe .taza{font-size:16px;padding:10px}.cafe ul{font-size:12px}.taller .serv{grid-template-columns:1fr}.taller .serv div:nth-child(n+3){display:none}}
+</style>
+<section class="sec" id="ejemplos" aria-labelledby="t-ej">
+  <div class="wrap ej">
+    <div class="txt">
+      <h2 id="t-ej">Una web distinta para cada oficio</h2>
+      <p class="lead">Una cafetería necesita su carta del día y cómo llegar. Un taller, que le escriban por WhatsApp para pedir cita. Cada web se diseña alrededor de lo que hace tu cliente cuando la abre.</p>
+      <p style="color:var(--muted);font-size:15px">Estas webs son demos de negocios ficticios. Las de clientes reales saldrán aquí con su permiso.</p>
+    </div>
+    <div class="tel-par">
+      <div class="tel" role="img" aria-label="Web de ejemplo de una cafetería ficticia en un móvil, con la carta del día y el botón Cómo llegar">
+        <div class="pant cafe">
+          <div class="st"><span>9:41</span><span class="dm">Demo</span></div>
+          <div class="vista"><div class="rol">
+          <div class="cab"><b>Café La Recova</b><span style="font-size:13px">Menú</span></div>
+          <div class="taza">Desayunos desde las 7:30</div>
+          <ul>
+            <li><span>Barraquito</span><span>1,80 €</span></li>
+            <li><span>Tostada con aguacate</span><span>4,50 €</span></li>
+            <li><span>Bizcocho casero</span><span>2,50 €</span></li>
+            <li><span>Zumo de naranja</span><span>2,90 €</span></li>
+            <li><span>Sándwich mixto</span><span>3,20 €</span></li>
+            <li><span>Cortado leche y leche</span><span>1,50 €</span></li>
+          </ul>
+          <div class="taza" style="background:#B9763A;height:auto;min-height:90px">Menú del día · 11 €</div>
+          <ul><li><span>Lunes a viernes</span><span>7:30–16:00</span></li><li><span>Sábado</span><span>8:00–13:00</span></li></ul>
+          </div></div>
+          <div class="p-btn">Cómo llegar</div>
+        </div>
+      </div>
+      <div class="tel" role="img" aria-label="Web de ejemplo de un taller ficticio en un móvil, con sus servicios y el botón Escribir por WhatsApp">
+        <div class="pant taller">
+          <div class="st" style="background:#D7261E;color:#fff"><span>9:41</span><span class="dm">Demo</span></div>
+          <div class="vista"><div class="rol">
+          <div class="franja"><b>Taller Hermanos Díaz</b><small>Pre-ITV, frenos y diagnosis</small></div>
+          <div class="serv">
+            <div>Cambio de aceite<small>Desde 45 €</small></div>
+            <div>Pastillas de freno<small>Desde 60 €</small></div>
+            <div>Pre-ITV<small>30 €</small></div>
+            <div>Diagnosis<small>25 €</small></div>
+            <div>Neumáticos<small>Montaje 10 €</small></div>
+            <div>Aire acondicionado<small>Carga 55 €</small></div>
+          </div>
+          <div class="franja" style="background:#1D1D1F;margin:0 18px 16px;border-radius:10px"><b style="font-size:17px">Lunes a viernes</b><small>8:00–13:00 y 15:00–18:00</small></div>
+          </div></div>
+          <div class="p-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Escribir por WhatsApp</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.frase{display:flex;align-items:center}
+.frase p{font:600 clamp(32px,4.6vw,66px)/1.08 var(--d);letter-spacing:-.035em;max-width:20ch}
+.frase .w{color:var(--faint);transition:color .25s}.frase .w.on{color:var(--ink)}
+.frase em{font-style:normal}
+</style>
+<section class="sec frase" aria-label="Por qué una web">
+  <div class="wrap">
+    <p id="frase">Cuando alguien busca «barbería en La Laguna» desde el móvil, elige entre los negocios que le salen. Si el tuyo no tiene web, no está en esa lista.</p>
+  </div>
+</section>
+
+<style>
+.precios{background:var(--arena);border-top:0}
+.precios h2{max-width:16ch}
+.planes{margin-top:56px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.plan{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:20px;position:relative;isolation:isolate;overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.plan:hover{transform:translateY(-4px);box-shadow:0 30px 60px -36px rgba(12,42,28,.45)}
+.plan::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .4s;background:radial-gradient(380px circle at var(--x,50%) var(--y,0%),rgba(34,96,63,.10),transparent 60%)}
+@media (hover:hover){.plan:hover::before{opacity:1}}
+.plan.rec{background:var(--monte);color:#F4F1E8;border-color:var(--monte);transform:translateY(-12px)}
+.plan.rec:hover{transform:translateY(-16px)}
+.plan.rec::before{background:radial-gradient(380px circle at var(--x,50%) var(--y,0%),rgba(245,184,61,.18),transparent 60%)}
+.plan header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.plan .dm{font-size:12px}
+.cifra{font:600 clamp(44px,4.4vw,60px)/1 var(--d);letter-spacing:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cifra small{display:block;margin-top:10px;font:500 15px var(--b);letter-spacing:0;color:var(--muted)}
+.plan.rec .cifra small{color:#B9CCC0}
+.plan ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:16px;color:var(--muted)}
+.plan.rec ul{color:#D5E3D9}
+.plan li{padding-left:22px;position:relative}
+.plan li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:6px;border-left:2px solid var(--green-2);border-bottom:2px solid var(--green-2);transform:rotate(-45deg)}
+.plan.rec li::before{border-color:var(--sun)}
+.plan .btn{margin-top:auto}
+.plan.rec .btn{background:var(--sun);color:#1B1405;--flood:#FFD27A}
+.nota{margin-top:28px;font-size:15px;color:var(--muted)}
+@media (max-width:960px){.planes{grid-template-columns:1fr}.plan.rec,.plan.rec:hover{transform:none}}
+</style>
+<section class="sec precios" id="precios" aria-labelledby="t-pre">
+  <div class="wrap">
+    <h2 id="t-pre">Precio cerrado antes de empezar</h2>
+    <p class="lead" style="margin-top:20px">Sabes lo que vas a pagar desde el primer día. Los cambios que pidas mientras diseñamos van incluidos.</p>
+    <div class="planes">
+      <article class="plan">
+        <header><h3>Escaparate</h3></header>
+        <div class="cifra">50 €<small>pago único</small></div>
+        <ul><li>Web de una página adaptada al móvil</li><li>Horarios, servicios, mapa y botón de WhatsApp</li><li>Ficha de Google de tu negocio revisada</li><li>Lista en unas dos semanas</li></ul>
+        <a class="btn" href="#presupuesto" data-plan="Unos 50 €">Pedir la web Escaparate</a>
+      </article>
+      <article class="plan rec">
+        <header><h3>Reservas</h3><span class="dm">Recomendada</span></header>
+        <div class="cifra">90–100 €<small>pago único</small></div>
+        <ul><li>Hasta 5 secciones</li><li>Reservas o citas online</li><li>Galería de fotos y carta o lista de precios</li><li>SEO local para tu zona</li></ul>
+        <a class="btn" href="#presupuesto" data-plan="Entre 90 y 100 €">Pedir la web Reservas</a>
+      </article>
+      <article class="plan">
+        <header><h3>Mantenimiento</h3></header>
+        <div class="cifra">20 €<small>al mes</small></div>
+        <ul><li>Alojamiento y dominio .com con tu nombre</li><li>Cambios de horarios, precios y fotos</li><li>Copias de seguridad y actualizaciones</li><li>Sin permanencia</li></ul>
+        <a class="btn" href="#presupuesto" data-plan="Aún no lo sé">Pedir el mantenimiento</a>
+      </article>
+    </div>
+    <p class="nota">Precios sin IGIC. El presupuesto exacto para tu negocio te llega en 24 horas.</p>
+  </div>
+</section>
+
+<style>
+.caja{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:48px;align-items:center}
+.caja .txt{display:grid;gap:24px;justify-items:start}
+.caja ul{margin:0;padding:0;list-style:none;display:grid;gap:12px;font-size:17px}
+.caja li{padding-left:22px;position:relative}.caja li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:2px;background:var(--green-2)}
+.caja .tel{max-width:330px;justify-self:center;width:100%}
+.app{background:#F5F6F4;color:#141A16}
+.app .cab{display:flex;align-items:center;gap:10px;padding:8px 18px 14px;font:600 14px var(--b)}
+.app .cab i{width:26px;height:26px;border-radius:7px;background:#16402C}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px}
+.kpis div{background:#fff;border-radius:12px;padding:12px;display:grid;gap:2px;font-size:12px;color:#5B635E}
+.kpis b{font:600 22px var(--d);color:#141A16;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.graf{margin:10px 14px;background:#fff;border-radius:12px;padding:12px;display:grid;gap:10px;font-size:12px;font-weight:600}
+.barras{display:flex;align-items:end;gap:5px;height:96px}
+.barras span{flex:1;background:#22603F;border-radius:3px 3px 0 0;transform-origin:bottom;transition:transform .9s var(--ease) calc(var(--i)*55ms + .2s)}
+.js .barras:not(.crece) span{transform:scaleY(0)}
+.metodo i::after{transition:width 1.1s var(--ease) .5s}
+.js .metodo:not(.crece) i::after{width:0}
+.metodo{display:grid;gap:6px;margin:0 14px;font-size:12px}
+.metodo div{display:grid;grid-template-columns:62px 1fr 34px;align-items:center;gap:8px}
+.metodo i{height:8px;border-radius:4px;background:#E2E6E2;position:relative;overflow:hidden}
+.metodo i::after{content:"";position:absolute;inset:0;width:var(--p);background:#22603F;border-radius:4px}
+.app .p-btn{background:#16402C;color:#fff}
+@media (max-width:860px){.caja{grid-template-columns:1fr}.caja .tel{max-width:280px}}
+</style>
+<section class="sec" id="caja" aria-labelledby="t-caja">
+  <div class="wrap caja">
+    <div class="txt">
+      <h2 id="t-caja">Caja diaria: tu Excel de caja, convertido en una app</h2>
+      <p class="lead">Tus empleados apuntan en 10 segundos lo que entra en efectivo, tarjeta o Bizum. Tú entras con tu contraseña y ves lo de hoy, la semana, el mes y el año.</p>
+      <ul>
+        <li>Se instala en el móvil o la tablet con su propio icono</li>
+        <li>Una contraseña para empleados y otra para el dueño</li>
+        <li>Se descarga para Excel cuando la necesites</li>
+        <li>Sin cuotas de programas de caja</li>
       </ul>
-    </div>
-    <div class="ilustracion" aria-hidden="true">
-      <div class="tarjeta-flotante"><strong>Nueva reserva</strong><span>Corte + barba · jueves 18:30</span></div>
-      <div class="columna c1"></div><div class="columna c2"></div><div class="columna c3"></div><div class="columna c4"></div>
-      <div class="sol"></div>
-    </div>
-  </div>
-</section>
-
-<div class="sectores">
-  <div class="contenedor">
-    <b>Para</b><span>peluquerías</span><span>cafeterías</span><span>estética</span><span>talleres</span><span>fisios</span><span>tiendas</span>
-  </div>
-</div>
-
-<section class="seccion oscuro" id="servicios">
-  <div class="contenedor">
-    <div class="cabecera-seccion revelar">
-      <div>
-        <span class="etiqueta">Qué hago</span>
-        <h2 class="titulo-seccion">Todo lo que tu negocio<br>necesita en internet</h2>
-      </div>
-      <p class="entradilla">Sin tecnicismos: tú me cuentas cómo trabajas y yo me encargo del resto.</p>
-    </div>
-    <div class="rejilla-4">
-      <article class="servicio revelar">
-        <div class="icono"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
-        <h3>Tu web, a medida</h3>
-        <p>Diseño propio, no una plantilla más, con tus fotos, horarios y precios.</p>
-      </article>
-      <article class="servicio revelar">
-        <div class="icono"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></div>
-        <h3>Reservas y WhatsApp</h3>
-        <p>Que te pidan cita o te escriban con un toque, sin llamadas perdidas.</p>
-      </article>
-      <article class="servicio revelar">
-        <div class="icono"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
-        <h3>Que te encuentren</h3>
-        <p>Ficha de Google Maps y web preparada para las búsquedas de tu zona.</p>
-      </article>
-      <article class="servicio revelar">
-        <div class="icono"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>
-        <h3>Mantenimiento</h3>
-        <p>¿Cambias un precio o un horario? Me escribes y lo actualizo yo.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="seccion" id="modelos">
-  <div class="contenedor">
-    <div class="cabecera-seccion revelar">
-      <div>
-        <span class="etiqueta">Modelos</span>
-        <h2 class="titulo-seccion">Así podría quedar la tuya</h2>
-      </div>
-      <p class="entradilla">Cada sector tiene su propio carácter. Ábrelos, tócalos y elige por dónde empezamos: luego lo adaptamos a tu marca.</p>
-    </div>
-    <div class="rejilla-modelos">
-      <a class="modelo revelar" href="plantillas/barberia.html">
-        <div class="navegador"><div class="barra"><i></i><i></i><i></i></div>
-          <div class="pantalla" style="background:#12100E;color:#F2EDE4"><span class="marca" style="font-family:Oswald,Impact,sans-serif;font-weight:700;letter-spacing:.12em">EL RISCO<span style="color:#C8A46A">.</span></span><span class="linea" style="width:70%"></span><span class="linea" style="width:45%"></span><span class="pastilla" style="background:#C8A46A;border-radius:2px"></span></div>
-        </div>
-        <div class="texto"><div><h3>Barbería y peluquería</h3><p>Precios, reservas y horario</p></div><span class="flecha" aria-hidden="true">→</span></div>
-      </a>
-      <a class="modelo revelar" href="plantillas/cafeteria.html">
-        <div class="navegador"><div class="barra"><i></i><i></i><i></i></div>
-          <div class="pantalla" style="background:#FBF5EA;color:#2B1D14"><span class="marca" style="font-family:'DM Serif Display',Georgia,serif;font-style:italic">La Recova<span style="color:#A4502A">.</span></span><span class="linea" style="width:70%"></span><span class="linea" style="width:45%"></span><span class="pastilla" style="background:#A4502A"></span></div>
-        </div>
-        <div class="texto"><div><h3>Cafetería y restaurante</h3><p>Carta, ofertas y cómo llegar</p></div><span class="flecha" aria-hidden="true">→</span></div>
-      </a>
-      <a class="modelo revelar" href="plantillas/estetica.html">
-        <div class="navegador"><div class="barra"><i></i><i></i><i></i></div>
-          <div class="pantalla" style="background:#E8EDE6;color:#26302A"><span class="marca" style="font-family:'Cormorant Garamond',Georgia,serif;letter-spacing:.06em">ALOE <em style="color:#3E5A48">estética</em></span><span class="linea" style="width:70%"></span><span class="linea" style="width:45%"></span><span class="pastilla" style="background:#3E5A48;border-radius:2px"></span></div>
-        </div>
-        <div class="texto"><div><h3>Centro de estética</h3><p>Tratamientos, bonos y cita online</p></div><span class="flecha" aria-hidden="true">→</span></div>
-      </a>
-      <a class="modelo revelar" href="plantillas/taller.html">
-        <div class="navegador"><div class="barra"><i></i><i></i><i></i></div>
-          <div class="pantalla" style="background:#111111;color:#FFFFFF"><span class="marca" style="font-family:'Barlow Condensed',Impact,sans-serif;font-weight:800;font-style:italic;text-transform:uppercase">Talleres <span style="color:#F2C230">Atlántico</span></span><span class="linea" style="width:70%"></span><span class="linea" style="width:45%"></span><span class="pastilla" style="background:#F2C230;border-radius:0"></span></div>
-        </div>
-        <div class="texto"><div><h3>Taller mecánico</h3><p>Servicios y presupuesto online</p></div><span class="flecha" aria-hidden="true">→</span></div>
-      </a>
-      <a class="modelo revelar" href="plantillas/fisio.html">
-        <div class="navegador"><div class="barra"><i></i><i></i><i></i></div>
-          <div class="pantalla" style="background:#EAF2F8;color:#12263A"><span class="marca" style="font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;letter-spacing:-.02em">Fisio <span style="color:#1F4E79">Anaga</span></span><span class="linea" style="width:70%"></span><span class="linea" style="width:45%"></span><span class="pastilla" style="background:#1F4E79;border-radius:10px"></span></div>
-        </div>
-        <div class="texto"><div><h3>Fisioterapia y salud</h3><p>Especialidades y primera consulta</p></div><span class="flecha" aria-hidden="true">→</span></div>
-      </a>
-      <a class="modelo revelar" href="plantillas/tienda-cintas.html">
-        <div class="navegador"><div class="barra"><i></i><i></i><i></i></div>
-          <div class="pantalla" style="background:#F4F1EC;color:#141414"><span class="marca" style="font-family:Archivo,'Arial Black',sans-serif;font-weight:900;letter-spacing:-.02em">TENSA<span style="color:#FF6B4A">●</span></span><span class="linea" style="width:70%"></span><span class="linea" style="width:45%"></span><span class="pastilla" style="background:#141414"></span></div>
-        </div>
-        <div class="texto"><div><h3>Tienda online</h3><p>Productos, carrito y dudas</p></div><span class="flecha" aria-hidden="true">→</span></div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<section class="seccion arena" id="proceso">
-  <div class="contenedor">
-    <div class="cabecera-seccion revelar">
-      <div>
-        <span class="etiqueta">Cómo trabajo</span>
-        <h2 class="titulo-seccion">De la charla a tu web,<br>en cuatro pasos</h2>
+      <div class="acc">
+        <a class="btn" href="#presupuesto" data-plan="Aún no lo sé">Pedirla para mi negocio</a>
       </div>
     </div>
-    <ol class="pasos">
-      <li class="revelar"><h3>Charlamos</h3><p>Me cuentas tu negocio por Instagram o en persona. Sin compromiso.</p></li>
-      <li class="revelar"><h3>Te enseño un boceto</h3><p>Partimos de un modelo y lo adaptamos a tus colores y tus fotos.</p></li>
-      <li class="revelar"><h3>La revisas tú</h3><p>Cambiamos lo que haga falta. Nada se publica sin tu visto bueno.</p></li>
-      <li class="revelar"><h3>Sale a internet</h3><p>Con tu dominio, en Google y lista para recibir clientes.</p></li>
-    </ol>
-  </div>
-</section>
-
-<section class="seccion" id="precios">
-  <div class="contenedor">
-    <div class="cabecera-seccion revelar">
-      <div>
-        <span class="etiqueta">Precios</span>
-        <h2 class="titulo-seccion">Packs para empezar</h2>
+    <div class="tel" role="img" aria-label="App Caja diaria en un móvil: ingresos de hoy y del mes, gráfica del año y reparto entre efectivo, tarjeta y Bizum">
+      <div class="pant app">
+        <div class="st"><span>9:41</span><span class="dm">Demo</span></div>
+        <div class="cab"><i></i>Tu negocio · Propietario</div>
+        <div class="kpis"><div>Hoy<b>580 €</b></div><div>Este mes<b>4.652 €</b></div></div>
+        <div class="graf">Ingresos del año<div class="barras" id="barras"></div></div>
+        <div class="metodo">
+          <div><span>Tarjeta</span><i style="--p:57%"></i><span>57 %</span></div>
+          <div><span>Efectivo</span><i style="--p:35%"></i><span>35 %</span></div>
+          <div><span>Bizum</span><i style="--p:8%"></i><span>8 %</span></div>
+        </div>
+        <div class="p-btn">Descargar para Excel</div>
       </div>
-      <p class="entradilla">Tu web hecha y 3 meses de mantenimiento para que no te preocupes de nada. Después, si quieres, sigues; si no, la web es tuya igual.</p>
-    </div>
-    <div class="rejilla-3">
-      <article class="plan revelar">
-        <h3>Pack Raíz</h3>
-        <p class="para">Una página con todo lo esencial.</p>
-        <p class="precio">50 € <small>+ 10 €/mes</small></p>
-        <p class="mensual">Incluye 3 meses de mantenimiento</p>
-        <p class="plazo">Lista en 24-48 horas</p>
-        <ul>
-          <li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Diseño adaptado al móvil</li>
-          <li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Botón de WhatsApp</li>
-          <li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Mapa, horario y contacto</li>
-          <li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>3 meses de cambios y alojamiento</li>
-        </ul>
-        <a class="boton boton-secundario" href="#contacto">Lo quiero</a>
-      </article>
-      <article class="plan destacado revelar">
-        <span class="insignia">La más pedida</span>
-        <h3>Pack Cardón</h3>
-        <p class="para">Varias secciones y reservas.</p>
-        <p class="precio">90 € <small>+ 10 €/mes</small></p>
-        <p class="mensual">Incluye 3 meses de mantenimiento</p>
-        <p class="plazo">Lista en 2-3 días</p>
-        <ul>
-          <li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Todo lo del Pack Raíz</li>
-          <li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Reservas o pedidos</li>
-          <li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ficha de Google Maps</li>
-        </ul>
-        <a class="boton boton-principal" href="#contacto">Lo quiero</a>
-      </article>
-      <article class="plan revelar">
-        <h3>Mantenimiento</h3>
-        <p class="para">Después de los 3 meses, si quieres seguir.</p>
-        <p class="precio">10 € <small>/ mes</small></p>
-        <p class="mensual">Sin permanencia: lo dejas cuando quieras</p>
-        <ul>
-          <li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Alojamiento de la web incluido</li>
-          <li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Cambios de textos, precios y fotos</li>
-          <li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Copias de seguridad</li>
-          <li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Soporte por Instagram</li>
-        </ul>
-        <a class="boton boton-secundario" href="#contacto">Lo quiero</a>
-      </article>
-    </div>
-    <div class="nota-precios revelar">
-      <p><strong>¿Quieres vender online?</strong> Tienda sencilla desde 299 €.</p>
-      <p>Precios sin IGIC. El dominio (tunegocio.com) va aparte, unos 12 € al año.</p>
-      <p>La web se paga la mitad al empezar y la otra mitad al publicarla.</p>
     </div>
   </div>
 </section>
 
-<section class="seccion arena" id="preguntas">
-  <div class="contenedor">
-    <div class="cabecera-seccion revelar"><div><span class="etiqueta">Dudas</span><h2 class="titulo-seccion">Preguntas frecuentes</h2></div></div>
-    <div class="preguntas revelar">
-      <details open><summary>¿Cuánto tarda en estar lista mi web?</summary><p>Una Web Raíz suele estar lista en 24-48 horas y una Web Cardón en 2-3 días, contando desde que me pasas tus textos y fotos. Si no los tienes, te ayudo a prepararlos.</p></details>
-      <details><summary>¿Necesito saber de informática?</summary><p>No. Tú me cuentas cómo funciona tu negocio y yo me encargo de todo lo técnico: diseño, dominio, publicación y Google.</p></details>
-      <details><summary>¿Puedo cambiar cosas después?</summary><p>Sí. Los packs incluyen 3 meses de mantenimiento: me escribes y actualizo precios, horarios o fotos por ti. Después puedes seguir por 10 € al mes o dejarlo cuando quieras.</p></details>
-      <details><summary>¿La web será mía?</summary><p>[CONDICIONES DE PROPIEDAD DEL DOMINIO Y LA WEB].</p></details>
+<style>
+.proc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px}
+.pasos{list-style:none;margin:40px 0 0;padding:0;display:grid;position:relative}
+@media (min-width:961px){.pasos::before{content:"";position:absolute;left:-24px;top:0;bottom:0;width:2px;background:var(--line)}
+.pasos::after{content:"";position:absolute;left:-24px;top:0;width:2px;height:calc(var(--prog,0)*100%);background:var(--green-2);transition:height .15s linear}}
+.paso{border-top:1px solid var(--line);padding:28px 0;display:grid;align-content:start;gap:10px;color:var(--muted);transition:color .3s}
+.paso h3{color:var(--ink);display:flex;gap:14px;align-items:baseline}
+.paso h3 small{font:600 14px var(--b);color:var(--green-2);font-variant-numeric:tabular-nums}
+.paso .vis{margin-top:12px}
+.escena{position:sticky;top:96px;height:min(560px,72vh);border-radius:14px;background:var(--paper);display:grid;place-items:center;padding:32px;overflow:hidden}
+.escena{place-items:center}
+.escena .vis-act{width:100%;max-width:420px;position:relative;z-index:1;animation:entra .7s var(--ease) both}
+.planta{overflow:visible;color:var(--green-2)}
+.escena .planta{position:absolute;left:6%;bottom:0;width:58%;max-width:none;height:auto;opacity:.13;pointer-events:none}
+.escena .planta .flor{opacity:1}
+.planta .tallo{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(var(--g,0));transition:transform .6s var(--ease)}
+.planta .flor{transform-box:fill-box;transform-origin:center;transform:scale(var(--f,0));transition:transform .7s cubic-bezier(.34,1.56,.64,1)}
+.planta .flor.vive{animation:late 3.2s ease-in-out infinite}
+@keyframes late{50%{transform:scale(1.12)}}
+.planta-m{display:none}
+@media (max-width:960px){.planta-m{display:block;margin-top:24px;opacity:.22}.planta-m .planta{height:56px;width:auto}}
+@keyframes entra{from{opacity:0;transform:translateY(24px) scale(.97);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.chat{display:grid;gap:10px;background:#E9E3DA;border-radius:14px;padding:18px;color:#111;font-size:15px}
+.chat p{max-width:85%;padding:10px 14px;border-radius:12px;background:#fff}
+.chat p.yo{justify-self:end;background:#D9FDD3}
+.chat small{display:block;text-align:right;font-size:11px;color:#667}
+.ticket{background:#fff;color:#111;border-radius:14px;padding:26px;display:grid;gap:0;box-shadow:0 20px 50px -30px rgba(0,0,0,.4)}
+.ticket b{font:600 22px var(--d);letter-spacing:-.02em;margin-bottom:14px}
+.ticket div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px dashed #D5D9D5;font-size:15px}
+.ticket div span:last-child{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mini{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 20px 50px -30px rgba(0,0,0,.4);color:#111}
+.mini .barra{background:#EDEEEB}.mini .barra i{background:#C9CCC8}.mini .url{background:#fff;color:#666}
+.mini .cuerpo{position:relative;padding:22px;display:grid;gap:12px}
+.mini .ph{height:120px;border-radius:8px;background:#2F4A3A}
+.mini .l{height:12px;border-radius:6px;background:#E3E5E1}
+.pin{position:absolute;background:var(--sun);color:#1B1405;font-size:13px;font-weight:600;padding:6px 10px;border-radius:8px 8px 8px 0}
+.pub{display:grid;place-items:center;gap:16px;text-align:center}
+.pub .tel{width:200px}
+.ok{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--green-2)}
+@media (min-width:961px){.paso .vis{display:none}.paso{cursor:default}.paso:not(.on){color:var(--faint)}.paso:not(.on) h3{color:var(--faint)}.paso{min-height:28vh}}
+@media (max-width:960px){.proc{grid-template-columns:1fr}.escena{display:none}}
+</style>
+<section class="sec" id="proceso" aria-labelledby="t-proc">
+  <div class="wrap proc">
+    <div>
+      <h2 id="t-proc">De la primera conversación a la web publicada</h2>
+      <div class="planta-m" id="planta-m" aria-hidden="true"></div>
+      <ol class="pasos" id="pasos">
+        <li class="paso on"><h3><small>1</small>Nos escribes</h3><p>Por WhatsApp o con el formulario de abajo. Nos cuentas qué haces y qué quieres que hagan tus clientes en la web.</p>
+          <div class="vis"><div class="chat"><p class="yo">Hola, tengo una cafetería en el Toscal y quiero una web con la carta.<small>18:02</small></p><p>Perfecto. ¿Tienes fotos del local? Mañana te paso el presupuesto.<small>18:05</small></p></div></div></li>
+        <li class="paso"><h3><small>2</small>Presupuesto cerrado</h3><p>En 24 horas te llega una propuesta con el precio total y el plazo. Sin pagos sorpresa por cada cambio.</p>
+          <div class="vis"><div class="ticket"><b>Presupuesto · ejemplo</b><div><span>Web Reservas</span><span>95 €</span></div><div><span>Plazo</span><span>2 semanas</span></div><div><span>Mantenimiento</span><span>20 €/mes</span></div></div></div></li>
+        <li class="paso"><h3><small>3</small>Ves la web antes de publicarla</h3><p>Te enseñamos el diseño en tu móvil y nos dices qué cambiar hasta que te convenza.</p>
+          <div class="vis"><div class="mini"><div class="barra"><i></i><i></i><i></i><span class="url">borrador</span></div><div class="cuerpo"><div class="ph"></div><div class="l" style="width:70%"></div><div class="l" style="width:45%"></div><span class="pin" style="top:30px;right:30px">Cambiar la foto</span><span class="pin" style="bottom:20px;right:40px">Añadir menú del día</span></div></div></div></li>
+        <li class="paso"><h3><small>4</small>Publicada y cuidada</h3><p>La ponemos en tu dominio, la probamos en varios móviles y te enseñamos a usarla. El mantenimiento cubre todo lo demás.</p>
+          <div class="vis"><div class="mini"><div class="barra"><i></i><i></i><i></i><span class="url" style="color:#16402C;font-weight:600">tucafeteria.com</span></div><div class="cuerpo"><div class="ph" style="background:#B9763A"></div><div class="l" style="width:62%"></div><div class="l" style="width:40%"></div><span class="ok" style="color:#22603F">✓ Publicada y con mantenimiento</span></div></div></div></li>
+      </ol>
+    </div>
+    <div class="escena" id="escena" aria-hidden="true">
+      <svg class="planta" viewBox="0 0 200 260" id="planta"><line x1="0" x2="200" y1="258" y2="258" stroke="currentColor" stroke-opacity=".18" stroke-width="2"/><g fill="var(--green-2)"><rect class="tallo" x="14" y="140" width="32" height="118" rx="16"/><rect class="tallo" x="58" y="88" width="32" height="170" rx="16"/><rect class="tallo" x="102" y="28" width="32" height="230" rx="16"/><rect class="tallo" x="146" y="104" width="32" height="154" rx="16"/></g><circle class="flor" cx="162" cy="62" r="13" fill="#F5B83D"/></svg>
+      <div class="vis-act" id="vis-act"></div>
     </div>
   </div>
 </section>
 
-<section class="seccion contacto" id="contacto">
-  <div class="contenedor">
-    <div class="revelar">
-      <h2>¿Hablamos de tu web?</h2>
-      <p>Escríbeme por Instagram y te cuento cómo quedaría la tuya, sin compromiso.</p>
+<style>
+.pres{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+.pres .txt{display:grid;gap:24px;justify-items:start}
+.wa{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:18px;text-decoration:none;min-height:44px}
+.wa svg{width:26px;height:26px;color:#25D366}.wa.ig svg{color:#E1306C}
+form{display:grid;gap:20px;background:var(--paper);border-radius:14px;padding:clamp(20px,3vw,36px)}
+.fila{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+label,legend{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+.op{font-weight:400;color:var(--muted)}
+input,select,textarea{width:100%;font:16px var(--b);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:12px;min-height:48px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--green-2);border-color:var(--green-2)}
+[aria-invalid=true]{border-color:#C0392B}
+.err{color:#C0392B;font-size:14px;font-weight:600;margin-top:6px;min-height:0}
+textarea{min-height:96px;resize:vertical}
+fieldset{border:0;margin:0;padding:0}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{font-weight:500;margin:0;display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:8px;padding:0 14px;min-height:44px;cursor:pointer;background:var(--bg)}
+.checks input{width:auto;min-height:0;accent-color:var(--green)}
+.checks label:has(input:checked){border-color:var(--green-2)}
+.res{display:none;gap:14px;background:var(--bg);border-radius:10px;padding:20px;border:1.5px solid var(--green-2)}
+.res.on{display:grid}
+.res pre{white-space:pre-wrap;font:15px/1.5 var(--b);margin:0}
+form .btn{justify-self:start}
+@media (max-width:960px){.pres{grid-template-columns:1fr}}
+@media (max-width:560px){.fila{grid-template-columns:1fr}form .btn{width:100%;justify-self:stretch}}
+</style>
+<section class="sec" id="presupuesto" aria-labelledby="t-pres">
+  <div class="wrap pres">
+    <div class="txt">
+      <h2 id="t-pres">Cuéntanos tu negocio en 2 minutos</h2>
+      <p class="lead">Con tus respuestas preparamos una propuesta para ti, sin compromiso. También puedes escribirnos por Instagram. Al terminar el formulario, el mensaje queda listo para enviarlo por WhatsApp o copiarlo.</p>
+      <div style="display:grid;gap:4px"><a class="wa link ig" href="https://www.instagram.com/cardon.estudio/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ig"/></svg>@cardon.estudio</a><a class="wa link" href="https://wa.me/34689888761" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>689 888 761</a></div>
     </div>
-    <div class="acciones revelar">
-      <a class="boton boton-claro" href="https://www.instagram.com/cardon.estudio/">Escríbeme en Instagram · @cardon.estudio</a>
-    </div>
+    <form id="form" novalidate>
+      <div class="fila">
+        <div><label for="f-nombre">Tu nombre</label><input id="f-nombre" autocomplete="name" required><p class="err" id="e-nombre"></p></div>
+        <div><label for="f-negocio">Nombre del negocio</label><input id="f-negocio" autocomplete="organization" required><p class="err" id="e-negocio"></p></div>
+      </div>
+      <div class="fila">
+        <div><label for="f-tipo">Tipo de negocio</label><select id="f-tipo" required><option value="">Elige una opción</option><option>Peluquería o barbería</option><option>Cafetería o restaurante</option><option>Centro de estética</option><option>Taller o comercio</option><option>Profesional independiente</option><option>Otro</option></select><p class="err" id="e-tipo"></p></div>
+        <div><label for="f-web">¿Ya tienes web?</label><select id="f-web" required><option value="">Elige una opción</option><option>No, sería la primera</option><option>Sí, pero quiero renovarla</option><option>Solo tengo redes sociales</option></select><p class="err" id="e-web"></p></div>
+      </div>
+      <fieldset>
+        <legend>¿Qué te gustaría que tuviera? <span class="op">(las que quieras)</span></legend>
+        <div class="checks">
+          <label><input type="checkbox" name="func" value="Reservas o citas"> Reservas o citas</label>
+          <label><input type="checkbox" name="func" value="Carta o precios"> Carta o precios</label>
+          <label><input type="checkbox" name="func" value="Galería de fotos"> Galería de fotos</label>
+          <label><input type="checkbox" name="func" value="Mapa y cómo llegar"> Mapa y cómo llegar</label>
+          <label><input type="checkbox" name="func" value="Botón de WhatsApp"> Botón de WhatsApp</label>
+          <label><input type="checkbox" name="func" value="App Caja diaria"> App Caja diaria</label>
+        </div>
+      </fieldset>
+      <div><label for="f-nota">¿Qué necesitas? <span class="op">(opcional)</span></label><textarea id="f-nota" placeholder="Por ejemplo: que mis clientes puedan pedir cita sin llamarme."></textarea></div>
+      <div class="fila">
+        <div><label for="f-pres">Presupuesto aproximado</label><select id="f-pres" required><option value="">Elige una opción</option><option>Unos 50 €</option><option>Entre 90 y 100 €</option><option>Más de 100 €</option><option>Aún no lo sé</option></select><p class="err" id="e-pres"></p></div>
+        <div><label for="f-cuando">¿Para cuándo la quieres?</label><select id="f-cuando" required><option value="">Elige una opción</option><option>Lo antes posible</option><option>En el próximo mes</option><option>En 2 o 3 meses</option><option>Solo estoy mirando</option></select><p class="err" id="e-cuando"></p></div>
+      </div>
+      <button class="btn" type="submit">Preparar mi mensaje</button>
+      <div class="res" id="res" aria-live="polite">
+        <strong>Tu mensaje está listo</strong>
+        <pre id="texto"></pre>
+        <div class="acc"><a class="btn" id="abrir-wa" href="#" target="_blank" rel="noopener">Abrir WhatsApp</a><a class="link" href="https://ig.me/m/cardon.estudio" target="_blank" rel="noopener">Enviar por Instagram <span aria-hidden="true">→</span></a><button class="link" type="button" id="copiar" style="border:0;background-color:transparent;color:inherit;font:600 16px var(--b);cursor:pointer;padding:0">Copiar el mensaje</button></div>
+        <p class="op" id="copiado" style="font-size:15px"></p>
+      </div>
+    </form>
   </div>
 </section>
-
 </main>
 
+<style>
+.pie{border-top:1px solid var(--line);padding-top:64px;overflow:hidden}
+.cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px;font-size:15px;color:var(--muted)}
+.cols b{display:block;color:var(--ink);font-size:15px;margin-bottom:10px}
+.cols a{text-decoration:none;display:inline-flex;min-height:44px;align-items:center}
+.cols a:hover{color:var(--ink)}
+.nombre{font:700 min(22vw,300px)/.8 var(--d);letter-spacing:-.06em;color:var(--green);margin:48px 0 0;white-space:nowrap;transform:translateY(8%)}
+.nombre span{display:inline-block;transition:transform 1.1s var(--ease) calc(var(--i)*70ms)}
+.js .nombre:not(.on) span{transform:translateY(110%)}
+.top{transition:box-shadow .3s}.top.sombra{box-shadow:0 10px 30px -20px rgba(0,0,0,.35)}
+.fija{display:none}
+@media (max-width:760px){.cols{grid-template-columns:1fr}
+  .fija{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:15;padding:10px max(5vw,16px) calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+  .fija .btn{min-height:48px;font-size:15px;padding:0 12px}
+  .fija .wa-b{background:#25D366;color:#06301A;--flood:#45E07F}
+  body{padding-bottom:72px}}
+</style>
 <footer class="pie">
-  <div class="contenedor">
-    <div>
-      <a class="logo" href="#inicio" aria-label="Cardón Estudio, inicio">
-        <svg aria-hidden="true" width="30" height="30" viewBox="0 0 34 34"><rect x="3" y="12" width="7" height="20" rx="3.5" fill="#4A6B4F"/><rect x="13.5" y="4" width="7" height="28" rx="3.5" fill="#4A6B4F"/><rect x="24" y="16" width="7" height="16" rx="3.5" fill="#4A6B4F"/><circle cx="27.5" cy="8" r="3.5" fill="#B5532F"/></svg>
-        <span>Cardón Estudio</span>
-      </a>
-      <p class="lema">Webs que echan raíces. Diseño web para negocios locales de Canarias.</p>
+  <div class="wrap">
+    <div class="cols">
+      <div><b>Cardón Estudio</b>Páginas web y mantenimiento para negocios de Tenerife.</div>
+      <div><b>Contacto</b><a href="https://www.instagram.com/cardon.estudio/" target="_blank" rel="noopener">Instagram · @cardon.estudio</a><br><a href="https://wa.me/34689888761" target="_blank" rel="noopener">WhatsApp · 689 888 761</a><br><span>Santa Cruz de Tenerife</span></div>
+      <div><b>En esta página</b><a href="#ejemplos">Ejemplos</a><br><a href="#precios">Precios</a><br><a href="#caja">Caja diaria</a></div>
     </div>
-    <div>
-      <h4>Web</h4>
-      <ul><li><a href="#servicios">Qué hago</a></li><li><a href="#modelos">Modelos</a></li><li><a href="#precios">Precios</a></li><li><a href="#preguntas">Dudas</a></li></ul>
-    </div>
-    <div>
-      <h4>Contacto</h4>
-      <ul><li><a href="https://www.instagram.com/cardon.estudio/">Instagram · @cardon.estudio</a></li></ul>
-    </div>
-    <div class="legal"><span>© <span id="anio">2026</span> Cardón Estudio · Tenerife</span><span><a href="#">Aviso legal</a> · <a href="#">Privacidad</a></span></div>
+    <p class="nombre" aria-hidden="true">cardón</p>
   </div>
 </footer>
-
+<div class="fija">
+  <a class="btn wa-b" href="https://wa.me/34689888761" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a>
+  <a class="btn" href="#presupuesto">Presupuesto</a>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ig" viewBox="0 0 24 24"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol></svg>
 
 <script>
-(function () {
-  var cabecera = document.getElementById('cabecera');
-  var boton = document.querySelector('.boton-menu');
-  var menu = document.getElementById('menu');
-  boton.addEventListener('click', function () {
-    var abierto = menu.classList.toggle('abierto');
-    boton.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+{
+  const $ = id => document.getElementById(id);
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Menú móvil */
+  const top = $('top'), abrir = $('abrir');
+  abrir.addEventListener('click', () => {
+    const on = top.classList.toggle('on');
+    if (on) top.classList.remove('osc');
+    abrir.setAttribute('aria-expanded', on);
+    abrir.textContent = on ? 'Cerrar' : 'Menú';
   });
-  menu.querySelectorAll('a').forEach(function (a) {
-    a.addEventListener('click', function () { menu.classList.remove('abierto'); boton.setAttribute('aria-expanded', 'false'); });
+  document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => {
+    top.classList.remove('on'); abrir.setAttribute('aria-expanded', 'false'); abrir.textContent = 'Menú';
+  }));
+
+  /* Gráfica de la app */
+  $('barras').innerHTML = [50,54,62,68,76,80,78,72,66,58,61,70].map((h, i) => `<span style="height:${h}%;--i:${i}"></span>`).join('');
+
+  /* Momento 1: la frase se marca palabra a palabra */
+  const frase = $('frase');
+  frase.innerHTML = frase.textContent.split(' ').map(w => `<span class="w">${w}</span>`).join(' ');
+  const palabras = [...frase.querySelectorAll('.w')];
+  const marcar = () => {
+    const r = frase.getBoundingClientRect(), vh = innerHeight;
+    const p = quieto ? 1 : Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (vh * 0.55)));
+    const n = Math.round(p * palabras.length);
+    palabras.forEach((w, i) => w.classList.toggle('on', i < n));
+  };
+  let pend = false;
+  addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(() => { marcar(); pend = false; }); } }, { passive: true });
+  addEventListener('resize', marcar); marcar();
+
+  /* Momento 2: pasos fijados junto a un marco */
+  const pasos = [...document.querySelectorAll('.paso')], escena = $('escena');
+  const mostrar = i => {
+    pasos.forEach((p, j) => p.classList.toggle('on', j === i));
+    const v = pasos[i].querySelector('.vis'), act = $('vis-act');
+    act.innerHTML = v.innerHTML; act.style.animation = 'none'; act.offsetHeight; act.style.animation = '';
+  };
+  mostrar(0);
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) mostrar(pasos.indexOf(e.target)); });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  pasos.forEach(p => io.observe(p));
+
+  /* Titular: palabras que suben una vez al cargar */
+  const h1 = document.querySelector('.hero h1');
+  h1.innerHTML = h1.textContent.trim().split(' ').map((w, i) => `<span class="m"><span style="--i:${i}">${w}</span></span>`).join(' ');
+  h1.classList.add('listo');
+
+  /* Vista previa de la portada: tres negocios, cada uno con sus colores; la web trabaja sola */
+  const PANEL = {
+    barberia: `<div class="pn-h"><span>Elige barbero</span><span>Hoy</span></div><div class="barberos">${[['DA','Dani','Hasta 20:00'],['KE','Kevin','Hasta 18:00'],['ÓS','Óscar','Libre mañana']].map((b, i) => `<div class="bb${i ? '' : ' sel'}"><i>${b[0]}</i><b>${b[1]}</b><small>${b[2]}</small></div>`).join('')}</div>`,
+    cafe: `<div class="pn-h"><span>Menú del día</span><span>11 €</span></div><div class="menu-dia"><div><span>Primero</span><span>Potaje de berros</span></div><div><span>Segundo</span><span>Pescado del día con papas arrugadas</span></div><div><span>Postre</span><span>Quesillo o café</span></div></div>`,
+    taller: `<div class="pn-h"><span>Sigue tu reparación</span><span>En directo</span></div><div class="coche"><span>Seat Ibiza · frenos</span><span>Entrega hoy</span></div><div class="pasos-t"><div class="hecho"><i></i>Recibido<small>8:40</small></div><div class="ya"><i></i>En el taller<small>Ahora</small></div><div><i></i>Listo<small>Te avisamos</small></div></div>`
+  };
+  const NEG = [
+    { url: 'barberiaelpuerto.example', nom: 'BARBERÍA EL PUERTO', tit: 'Corte y barba en Calle La Marina', hor: 'Martes a sábado · 9:00 a 20:00', btn: 'Reservar cita', ok: 'Cita reservada', svg: 'barberia', font: "'Inter Tight', sans-serif",
+      srv: [['Corte', '12 €'], ['Corte y barba', '18 €'], ['Arreglo de barba', '8 €']], chips: ['Hoy 17:30', 'Hoy 18:00', 'Hoy 19:15', 'Mañana 10:00'], pick: 1,
+      col: { bg: '#141210', ink: '#F7F1EA', mut: '#B8AEA2', acc: '#E7B46A', line: '#2E2A26', bar: '#24211E' } },
+    { url: 'cafelarecova.example', nom: 'CAFÉ LA RECOVA', tit: 'Desayunos y café de aquí desde las 7:30', hor: 'Lunes a sábado · 7:30 a 16:00', btn: 'Reservar mesa', ok: 'Mesa reservada', svg: 'cafe', font: "'Fraunces', Georgia, serif",
+      srv: [['Barraquito', '1,80 €'], ['Tostada con aguacate', '4,50 €'], ['Bizcocho casero', '2,50 €']], chips: ['Mesa para 2 · 9:00', 'Mesa para 4 · 9:30', 'Terraza · 10:00'], pick: 0,
+      col: { bg: '#F7F0E4', ink: '#2A1D12', mut: '#7A6652', acc: '#2F5A43', line: '#E4D7C3', bar: '#EADFCB' } },
+    { url: 'tallerhermanosdiaz.example', nom: 'TALLER HERMANOS DÍAZ', tit: 'Pre-ITV, frenos y diagnosis sin esperas', hor: 'Lunes a viernes · 8:00 a 18:00', btn: 'Pedir cita', ok: 'Cita pedida', svg: 'taller', font: "'Archivo', 'Inter Tight', sans-serif",
+      srv: [['Cambio de aceite', 'Desde 45 €'], ['Pastillas de freno', 'Desde 60 €'], ['Pre-ITV', '30 €']], chips: ['Jueves 10:00', 'Jueves 12:30', 'Viernes 9:00'], pick: 1,
+      col: { bg: '#16181A', ink: '#F2F2F0', mut: '#9A9DA0', acc: '#E5322B', line: '#2A2D30', bar: '#232629' } }
+  ];
+  const bar = $('bar'), toast = $('toast'), tt = $('toast-t'), bb = $('bar-btn'), botones = [...document.querySelectorAll('.cambia button')];
+  const d0 = document.documentElement.classList.contains('con-intro') ? 1350 : 0;
+  let timers = [], auto = !quieto;
+  const t = (f, ms) => timers.push(setTimeout(f, ms));
+  const pintar = n => {
+    const g = NEG[n];
+    $('b-url').textContent = g.url; $('b-nom').textContent = g.nom; $('b-tit').textContent = g.tit; $('b-hor').textContent = g.hor; bb.textContent = g.btn;
+    $('b-srv').innerHTML = g.srv.map(([a, b]) => `<div><span>${a}</span><span>${b}</span></div>`).join('');
+    $('huecos').innerHTML = g.chips.map(c => `<span>${c}</span>`).join('');
+    $('b-foto').innerHTML = PANEL[g.svg];
+    $('browser').style.setProperty('--b-font', g.font);
+    const st = $('browser').style; Object.entries(g.col).forEach(([k, v]) => st.setProperty('--b-' + k, v));
+    botones.forEach((b, j) => b.setAttribute('aria-pressed', j === n));
+  };
+  const trabajar = n => {
+    const g = NEG[n], chips = [...document.querySelectorAll('#huecos span')];
+    if (quieto) { chips[g.pick].classList.add('si'); return; }
+    t(() => chips[g.pick].classList.add('si'), 700);
+    t(() => { bb.classList.add('pulsa'); setTimeout(() => bb.classList.remove('pulsa'), 260); }, 1300);
+    t(() => { tt.textContent = g.ok + ' · ' + g.chips[g.pick]; toast.classList.add('on'); }, 1550);
+    t(() => toast.classList.remove('on'), 3600);
+  };
+  const mostrar2 = (n, inmediato) => {
+    timers.forEach(clearTimeout); timers = []; toast.classList.remove('on');
+    if (inmediato || quieto) { pintar(n); trabajar(n); return; }
+    bar.classList.add('sale');
+    setTimeout(() => { pintar(n); bar.classList.remove('sale'); trabajar(n); if (auto && n < NEG.length - 1) t(() => mostrar2(n + 1), 4600); else if (auto) t(() => { auto = false; mostrar2(0); }, 4600); }, 280);
+  };
+  botones.forEach(b => b.addEventListener('click', () => { auto = false; mostrar2(+b.dataset.n); }));
+  pintar(0);
+  if (quieto) trabajar(0);
+  else setTimeout(() => { trabajar(0); if (auto) t(() => mostrar2(1), 4600); }, d0 + 1200);
+
+  /* El marco de la portada se abre a todo el ancho al bajar */
+  const marco = $('marco'), browser = $('browser');
+  const abrirMarco = () => {
+    if (quieto || innerWidth < 861) { marco.style.paddingInline = ''; browser.style.borderRadius = ''; return; }
+    const gut = Math.max((innerWidth - 1200) / 2, 0) + Math.max(innerWidth * .05, 20);
+    const p = Math.min(1, Math.max(0, scrollY / (innerHeight * .5)));
+    const e = 1 - Math.pow(1 - p, 3);
+    marco.style.paddingInline = (gut * (1 - e)) + 'px';
+    browser.style.borderRadius = (14 * (1 - e)) + 'px ' + (14 * (1 - e)) + 'px 0 0';
+  };
+
+  /* Momento estrella: el cardón crece un tallo por paso y florece al publicar (un solo motor: el progreso de los pasos) */
+  const plantaM = $('planta-m');
+  plantaM.appendChild($('planta').cloneNode(true)).removeAttribute('id');
+  const plantas = document.querySelectorAll('.planta');
+  const crecer = prog => plantas.forEach(pl => {
+    pl.querySelectorAll('.tallo').forEach((t, i) => t.style.setProperty('--g', Math.min(1, Math.max(0, prog * 4.2 - i)).toFixed(3)));
+    const fl = pl.querySelector('.flor'), on = prog > .9;
+    fl.style.setProperty('--f', on ? 1 : 0);
+    fl.classList.toggle('vive', on && !quieto);
   });
-  window.addEventListener('scroll', function () { cabecera.classList.toggle('con-sombra', window.scrollY > 8); }, { passive: true });
-  document.getElementById('anio').textContent = new Date().getFullYear();
-  var elementos = document.querySelectorAll('.revelar');
-  if ('IntersectionObserver' in window) {
-    var obs = new IntersectionObserver(function (entradas) {
-      entradas.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
-    }, { threshold: 0.12 });
-    elementos.forEach(function (el) { obs.observe(el); });
-  } else {
-    elementos.forEach(function (el) { el.classList.add('visible'); });
+
+  /* Cabecera con sombra al bajar; progreso de los pasos */
+  const pasosOl = $('pasos');
+  const alBajar = () => {
+    abrirMarco();
+    top.classList.toggle('sombra', scrollY > 8);
+    top.classList.toggle('osc', !top.classList.contains('on') && scrollY < $('inicio').offsetHeight - 64);
+    const r = pasosOl.getBoundingClientRect();
+    const prog = quieto ? 1 : Math.min(1, Math.max(0, (innerHeight * .5 - r.top) / r.height));
+    pasosOl.style.setProperty('--prog', prog.toFixed(3));
+    crecer(prog);
+  };
+  let pend2 = false;
+  addEventListener('scroll', () => { if (!pend2) { pend2 = true; requestAnimationFrame(() => { alBajar(); pend2 = false; }); } }, { passive: true });
+  addEventListener('resize', alBajar); alBajar();
+
+  /* Móviles de ejemplo: al pasar el ratón la web baja sola; en el móvil, una vez al verla */
+  document.querySelectorAll('.tel').forEach(t => {
+    const rol = t.querySelector('.rol'), vista = t.querySelector('.vista');
+    if (!rol) return;
+    const medir = () => t.style.setProperty('--y', -Math.max(0, rol.scrollHeight - vista.clientHeight) + 'px');
+    medir(); addEventListener('resize', medir);
+    t.tabIndex = 0;
+  });
+  if (!quieto && matchMedia('(hover: none)').matches) {
+    const vio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vivo'); setTimeout(() => e.target.classList.remove('vivo'), 3600); vio.unobserve(e.target); } }), { threshold: .6 });
+    document.querySelectorAll('#ejemplos .tel').forEach(t => vio.observe(t));
   }
-})();
+
+  /* Luz que sigue al ratón en los precios */
+  document.querySelectorAll('.plan').forEach(pl => pl.addEventListener('pointermove', e => {
+    const r = pl.getBoundingClientRect();
+    pl.style.setProperty('--x', (e.clientX - r.left) + 'px'); pl.style.setProperty('--y', (e.clientY - r.top) + 'px');
+  }));
+
+  /* Una sola vez al llegar: la gráfica de la app crece y el nombre del pie sube */
+  const nombre = document.querySelector('.nombre');
+  nombre.innerHTML = [...nombre.textContent].map((l, i) => `<span style="--i:${i}">${l}</span>`).join('');
+  const una = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add(e.target.dataset.cls); una.unobserve(e.target); } }), { threshold: .35 });
+  [[$('barras'), 'crece'], [document.querySelector('.metodo'), 'crece'], [nombre, 'on']].forEach(([el, c]) => { el.dataset.cls = c; una.observe(el); });
+
+  /* Botones de precio: rellenan el presupuesto */
+  document.querySelectorAll('[data-plan]').forEach(a => a.addEventListener('click', () => { $('f-pres').value = a.dataset.plan; }));
+
+  /* Formulario → mensaje de WhatsApp */
+  const campos = [['f-nombre','e-nombre','Escribe tu nombre'],['f-negocio','e-negocio','Escribe el nombre del negocio'],['f-tipo','e-tipo','Elige el tipo de negocio'],['f-web','e-web','Dinos si ya tienes web'],['f-pres','e-pres','Elige un presupuesto aproximado'],['f-cuando','e-cuando','Dinos para cuándo la quieres']];
+  const v = id => $(id).value.trim();
+  $('form').addEventListener('submit', e => {
+    e.preventDefault();
+    let primero = null;
+    campos.forEach(([c, er, msg]) => {
+      const ok = v(c) !== '';
+      $(c).setAttribute('aria-invalid', !ok);
+      $(c).setAttribute('aria-describedby', er);
+      $(er).textContent = ok ? '' : msg;
+      if (!ok && !primero) primero = $(c);
+    });
+    if (primero) { $('res').classList.remove('on'); primero.focus(); return; }
+    const funcs = [...document.querySelectorAll('input[name="func"]:checked')].map(c => c.value);
+    const m = 'Hola, Cardón Estudio. Quiero pedir presupuesto para una web.\n\n' +
+      'Nombre: ' + v('f-nombre') + '\n' +
+      'Negocio: ' + v('f-negocio') + ' (' + v('f-tipo') + ')\n' +
+      '¿Tiene web?: ' + v('f-web') + '\n' +
+      'Le gustaría: ' + (funcs.length ? funcs.join(', ') : 'sin decidir') + '\n' +
+      (v('f-nota') ? 'Necesita: ' + v('f-nota') + '\n' : '') +
+      'Presupuesto: ' + v('f-pres') + '\n' +
+      'Plazo: ' + v('f-cuando');
+    $('texto').textContent = m;
+    $('abrir-wa').href = 'https://wa.me/34689888761?text=' + encodeURIComponent(m);
+    $('copiado').textContent = '';
+    $('res').classList.add('on');
+    $('res').scrollIntoView({ block: 'nearest', behavior: quieto ? 'auto' : 'smooth' });
+  });
+  $('copiar').addEventListener('click', () => {
+    const falla = () => { $('copiado').textContent = 'No se pudo copiar. Selecciona el texto y cópialo.'; };
+    try { navigator.clipboard.writeText($('texto').textContent).then(() => { $('copiado').textContent = 'Mensaje copiado. Pégalo en WhatsApp o en Instagram.'; }, falla); } catch (x) { falla(); }
+  });
+}
 </script>
 </body>
 </html>

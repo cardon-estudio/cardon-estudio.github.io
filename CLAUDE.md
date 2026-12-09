@@ -3,14 +3,15 @@
 Web de la agencia Cardón Estudio (diseño web para negocios locales de Canarias) y 6 modelos de ejemplo por sector para el portfolio.
 
 ## Estructura
-- `index.html` + `assets/cardon.css` — web de Cardón Estudio (menú móvil, preguntas frecuentes, animaciones al hacer scroll que respetan "reducir movimiento"). La sección "Modelos" enlaza a las plantillas.
+- `index.html` — web de Cardón Estudio (rediseño del 09/12/2026): todo el CSS y JS van dentro del propio archivo. Portada verde monte con entrada animada del logo, vista previa que cambia entre barbería, cafetería y taller, precios, Caja diaria, "Cómo trabajamos" con un cardón que crece y formulario de presupuesto. `assets/cardon.css` ya no lo usa la portada (se conserva para referencia).
+- Las plantillas de `plantillas/` siguen publicadas, pero la portada ya no las enlaza (decisión del dueño).
 - `assets/favicon.svg` — icono de la pestaña.
 - `plantillas/` — barberia, cafeteria, estetica, taller, fisio y tienda-cintas (tienda online con carrito de ejemplo).
 - HTML estático, sin dependencias ni build. Fuentes de Google Fonts. Las plantillas llevan estilos en línea y un poco de JavaScript al final (scroll suave y, en la tienda, el carrito). La web principal usa el CSS de `assets/` con variables de marca: mantenlo así.
 
 ## Marca Cardón Estudio
-- Paleta: Lava #1E1B18 · Cardón #4A6B4F · Jable #E9DFCC · Almagre #B5532F · Cal #F7F4EE
-- Tipografías: Fraunces (titulares) · DM Sans (textos)
+- Portada actual: verde monte #0C2A1C, verde cardón #16402C / #22603F, amarillo flor #F5B83D, arena #EDE5D5 y blanco. Tipografías Inter Tight (titulares) e Inter (textos).
+- Paleta original (plantillas): Lava #1E1B18 · Cardón #4A6B4F · Jable #E9DFCC · Almagre #B5532F · Cal #F7F4EE; Fraunces + DM Sans.
 - Lema: "Webs que echan raíces." Tono cercano, de tú, sin tecnicismos.
 
 ## Reglas de trabajo
@@ -23,7 +24,7 @@ Web de la agencia Cardón Estudio (diseño web para negocios locales de Canarias
 ## Pendiente
 - Páginas de Aviso legal y Privacidad (obligatorias en España).
 - Pasar las plantillas al mismo sistema de CSS por archivos.
-- Precios (19/11/2026, decididos por el dueño): Pack Raíz 50 € + 10 €/mes y Pack Cardón 90 € + 10 €/mes, ambos con 3 meses de mantenimiento incluidos; después mantenimiento opcional a 10 €/mes sin permanencia. Tienda desde 299 € (pendiente de decidir). Sin IGIC; dominio aparte (~12 €/año). Pago 50 % al empezar y 50 % al publicar. Plazos: Web Raíz 24-48 h, Web Cardón 2-3 días (desde que el cliente pasa textos y fotos).
-- Contacto: solo Instagram @cardon.estudio. El dueño NO quiere su número de WhatsApp en la web.
+- Precios (09/12/2026, decididos por el dueño): Escaparate 50 € pago único, Reservas 90-100 € pago único, Mantenimiento 20 €/mes sin permanencia. Sin IGIC. Plazo: unas dos semanas. (Sustituyen a los packs Raíz/Cardón con 10 €/mes del 19/11/2026.)
+- Contacto (09/12/2026): Instagram @cardon.estudio como principal y también WhatsApp 689 888 761.
 - Sustituir las ilustraciones por fotos reales cuando un cliente las aporte.
 - Elegir hosting y dominio (cardonestudio.com aparecía libre el 18/11/2026; comprobarlo antes de comprar).
