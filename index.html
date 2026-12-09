@@ -442,9 +442,7 @@ p{margin:0}a{color:inherit}
 
 <style>
 .proc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px}
-.pasos{list-style:none;margin:40px 0 0;padding:0;display:grid;position:relative}
-@media (min-width:961px){.pasos::before{content:"";position:absolute;left:-24px;top:0;bottom:0;width:2px;background:var(--line)}
-.pasos::after{content:"";position:absolute;left:-24px;top:0;width:2px;height:calc(var(--prog,0)*100%);background:var(--green-2);transition:height .15s linear}}
+.pasos{list-style:none;margin:36px 0 0;padding:0;display:grid;position:relative}
 .paso{border-top:1px solid var(--line);padding:28px 0;display:grid;align-content:start;gap:10px;color:var(--muted);transition:color .3s}
 .paso h3{color:var(--ink);display:flex;gap:14px;align-items:baseline}
 .paso h3 small{font:600 14px var(--b);color:var(--green-2);font-variant-numeric:tabular-nums}
@@ -453,7 +451,7 @@ p{margin:0}a{color:inherit}
 .escena{place-items:center}
 .escena .vis-act{width:100%;max-width:420px;position:relative;z-index:1;animation:entra .7s var(--ease) both}
 .planta{overflow:visible;color:var(--green-2)}
-.escena .planta{position:absolute;left:6%;bottom:0;width:58%;max-width:none;height:auto;opacity:.13;pointer-events:none}
+.escena .planta{position:absolute;right:28px;bottom:0;width:110px;max-width:none;height:auto;opacity:.3;pointer-events:none}
 .escena .planta .flor{opacity:1}
 .planta .tallo{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(var(--g,0));transition:transform .6s var(--ease)}
 .planta .flor{transform-box:fill-box;transform-origin:center;transform:scale(var(--f,0));transition:transform .7s cubic-bezier(.34,1.56,.64,1)}
@@ -479,22 +477,39 @@ p{margin:0}a{color:inherit}
 .pub{display:grid;place-items:center;gap:16px;text-align:center}
 .pub .tel{width:200px}
 .ok{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--green-2)}
-@media (min-width:961px){.paso .vis{display:none}.paso{cursor:default}.paso:not(.on){color:var(--faint)}.paso:not(.on) h3{color:var(--faint)}.paso{min-height:28vh}}
+.txt-p{display:grid;grid-template-rows:1fr}.txt-p>p{overflow:hidden}
+@media (min-width:961px){
+  .proceso.sec{padding:0;min-height:0}
+  .anclaje{height:300vh;position:relative}
+  .pegado{position:sticky;top:64px;height:calc(100svh - 64px);display:flex;align-items:center;overflow:hidden}
+  .proc{align-items:center}
+  .escena{position:relative;top:0;height:min(520px,70vh)}
+  .paso .vis{display:none}
+  .paso{padding:18px 0 18px;gap:0;border-top:0;position:relative;cursor:pointer}
+  .paso::before,.paso::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--line)}
+  .paso::after{background:var(--green-2);transform-origin:left;transform:scaleX(var(--f,0));transition:transform .2s linear}
+  .paso h3{color:var(--muted);transition:color .3s}
+  .paso.on h3,.paso:hover h3{color:var(--ink)}
+  .txt-p{grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease),opacity .4s;opacity:0}
+  .paso.on .txt-p{grid-template-rows:1fr;opacity:1}
+  .txt-p>p{padding-top:10px}
+}
 @media (max-width:960px){.proc{grid-template-columns:1fr}.escena{display:none}}
 </style>
-<section class="sec" id="proceso" aria-labelledby="t-proc">
+<section class="sec proceso" id="proceso" aria-labelledby="t-proc">
+ <div class="anclaje" id="anclaje"><div class="pegado">
   <div class="wrap proc">
     <div>
       <h2 id="t-proc">De la primera conversación a la web publicada</h2>
       <div class="planta-m" id="planta-m" aria-hidden="true"></div>
       <ol class="pasos" id="pasos">
-        <li class="paso on"><h3><small>1</small>Nos escribes</h3><p>Por WhatsApp o con el formulario de abajo. Nos cuentas qué haces y qué quieres que hagan tus clientes en la web.</p>
+        <li class="paso on"><h3><small>1</small>Nos escribes</h3><div class="txt-p"><p>Por WhatsApp o con el formulario de abajo. Nos cuentas qué haces y qué quieres que hagan tus clientes en la web.</p></div>
           <div class="vis"><div class="chat"><p class="yo">Hola, tengo una cafetería en el Toscal y quiero una web con la carta.<small>18:02</small></p><p>Perfecto. ¿Tienes fotos del local? Mañana te paso el presupuesto.<small>18:05</small></p></div></div></li>
-        <li class="paso"><h3><small>2</small>Presupuesto cerrado</h3><p>En 24 horas te llega una propuesta con el precio total y el plazo. Sin pagos sorpresa por cada cambio.</p>
+        <li class="paso"><h3><small>2</small>Presupuesto cerrado</h3><div class="txt-p"><p>En 24 horas te llega una propuesta con el precio total y el plazo. Sin pagos sorpresa por cada cambio.</p></div>
           <div class="vis"><div class="ticket"><b>Presupuesto · ejemplo</b><div><span>Web Reservas</span><span>95 €</span></div><div><span>Plazo</span><span>2 semanas</span></div><div><span>Mantenimiento</span><span>20 €/mes</span></div></div></div></li>
-        <li class="paso"><h3><small>3</small>Ves la web antes de publicarla</h3><p>Te enseñamos el diseño en tu móvil y nos dices qué cambiar hasta que te convenza.</p>
+        <li class="paso"><h3><small>3</small>Ves la web antes de publicarla</h3><div class="txt-p"><p>Te enseñamos el diseño en tu móvil y nos dices qué cambiar hasta que te convenza.</p></div>
           <div class="vis"><div class="mini"><div class="barra"><i></i><i></i><i></i><span class="url">borrador</span></div><div class="cuerpo"><div class="ph"></div><div class="l" style="width:70%"></div><div class="l" style="width:45%"></div><span class="pin" style="top:30px;right:30px">Cambiar la foto</span><span class="pin" style="bottom:20px;right:40px">Añadir menú del día</span></div></div></div></li>
-        <li class="paso"><h3><small>4</small>Publicada y cuidada</h3><p>La ponemos en tu dominio, la probamos en varios móviles y te enseñamos a usarla. El mantenimiento cubre todo lo demás.</p>
+        <li class="paso"><h3><small>4</small>Publicada y cuidada</h3><div class="txt-p"><p>La ponemos en tu dominio, la probamos en varios móviles y te enseñamos a usarla. El mantenimiento cubre todo lo demás.</p></div>
           <div class="vis"><div class="mini"><div class="barra"><i></i><i></i><i></i><span class="url" style="color:#16402C;font-weight:600">tucafeteria.com</span></div><div class="cuerpo"><div class="ph" style="background:#B9763A"></div><div class="l" style="width:62%"></div><div class="l" style="width:40%"></div><span class="ok" style="color:#22603F">✓ Publicada y con mantenimiento</span></div></div></div></li>
       </ol>
     </div>
@@ -503,6 +518,7 @@ p{margin:0}a{color:inherit}
       <div class="vis-act" id="vis-act"></div>
     </div>
   </div>
+ </div></div>
 </section>
 
 <style>
@@ -653,7 +669,12 @@ form .btn{justify-self:start}
   const io = new IntersectionObserver(es => {
     es.forEach(e => { if (e.isIntersecting) mostrar(pasos.indexOf(e.target)); });
   }, { rootMargin: '-45% 0px -50% 0px' });
-  pasos.forEach(p => io.observe(p));
+  let activo = 0;
+  pasos.forEach((p, i) => p.addEventListener('click', () => {
+    if (innerWidth <= 960) return;
+    const anc = $('anclaje'), top = anc.getBoundingClientRect().top + scrollY;
+    scrollTo({ top: top + (anc.offsetHeight - innerHeight + 64) * (i + .5) / 4, behavior: quieto ? 'auto' : 'smooth' });
+  }));
 
   /* Titular: palabras que suben una vez al cargar */
   const h1 = document.querySelector('.hero h1');
@@ -739,7 +760,13 @@ form .btn{justify-self:start}
     top.classList.toggle('sombra', scrollY > 8);
     top.classList.toggle('osc', !top.classList.contains('on') && scrollY < $('inicio').offsetHeight - 64);
     const r = pasosOl.getBoundingClientRect();
-    const prog = quieto ? 1 : Math.min(1, Math.max(0, (innerHeight * .5 - r.top) / r.height));
+    const ancho = innerWidth > 960, anc = $('anclaje'), pr = anc.getBoundingClientRect();
+    const prog = quieto && !ancho ? 1 : ancho ? Math.min(1, Math.max(0, -pr.top / (pr.height - innerHeight + 64))) : Math.min(1, Math.max(0, (innerHeight * .5 - r.top) / r.height));
+    if (ancho) {
+      const n = Math.min(3, Math.floor(prog * 4 * .999 + (prog >= 1 ? 1 : 0)));
+      if (n !== activo) { activo = n; mostrar(n); }
+      pasos.forEach((p, i) => p.style.setProperty('--f', Math.min(1, Math.max(0, prog * 4 - i)).toFixed(3)));
+    }
     pasosOl.style.setProperty('--prog', prog.toFixed(3));
     crecer(prog);
   };
