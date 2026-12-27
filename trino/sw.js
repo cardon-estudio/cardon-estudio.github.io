@@ -1,5 +1,5 @@
 /* Trino · funciona sin conexión: primero la red y, si falla, la copia guardada */
-const COPIA = 'trino-5';
+const COPIA = 'trino-6';
 const ARCHIVOS = ['./', 'trino.css', 'logica.js', 'lecciones.js', 'dibujos.js', 'sonido.js', 'canciones.js', 'repertorio.js', 'portadas.js', 'app.js', 'clase.js', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(COPIA).then(c => c.addAll(ARCHIVOS))); self.skipWaiting(); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('trino-') && k !== COPIA).map(k => caches.delete(k))))));

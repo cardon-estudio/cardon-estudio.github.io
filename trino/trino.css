@@ -142,6 +142,17 @@ dialog{overscroll-behavior:contain}dialog .ajuste{padding-block:6px}
 /* Bienvenida */
 #clase.inicio{background:var(--cielo);color:var(--sobre)}.inicio .op{background:#fff;color:var(--sobre)}.inicio .avance{background:#5FA9D3}.inicio .avance i{background:var(--sobre)}.inicio .boton.texto{color:var(--sobre)}
 
+/* Prueba de voz */
+#clase.oyendo{background:#123247;color:#fff}.oyendo .avance{background:rgb(255 255 255/.2)}.oyendo .avance i{background:var(--sol)}.oyendo .vivo{color:#fff}
+.oyendo .cuenta{color:#A9D6F0;font-weight:600}.oyendo .frase{color:#fff;font-size:30px;font-weight:750;letter-spacing:-.02em;line-height:1.18;text-wrap:balance;min-height:106px;display:grid;place-items:center}.oyendo .como{color:#CFE6F4;font-size:18px}
+.orbe{position:relative;flex:1 0 230px!important;min-height:230px;display:grid;place-items:center}.orbe .pio{position:relative;z-index:1;width:min(118px,30vw)}
+.oyendo .estado{color:#fff;font-size:20px;font-weight:650;min-height:58px}.oyendo .estado.no{color:#FFC2AE}
+.oyendo .pie .boton:not(.gris,.texto){background:var(--sol);color:var(--sobre)}.oyendo .pie .gris{background:rgb(255 255 255/.16);color:#fff}.oyendo .pie .texto{color:#CFE6F4}
+.tuvoz{background:var(--grupo);color:var(--tinta);border-radius:26px;padding:20px;text-align:left}.tuvoz h3{font-size:30px;font-weight:750;letter-spacing:-.02em;line-height:1.1}.tuvoz>p{color:var(--suave);margin-top:4px}
+.escala{position:relative;height:16px;border-radius:8px;margin:22px 0 6px;background:linear-gradient(90deg,#6C4FC0,#8FD0F5 50%,#FFCC1F)}.escala i{position:absolute;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#fff;border:7px solid var(--sobre)}
+.extremos{display:flex;justify-content:space-between;font-size:15px;color:var(--suave)}.tuvoz dl{margin:16px 0 0;display:grid;gap:12px}.tuvoz dt{font-weight:650}.tuvoz dd{margin:0;color:var(--suave)}
+.escena .oir{align-self:center;color:var(--tinta)}.escena>.nota-pie{font-size:15px}.inicio .escena>.nota-pie{color:var(--sobre)}
+
 /* Pío se mueve */
 .trazo{fill:none;stroke:#1C1C1E;stroke-width:5;stroke-linecap:round}
 .abajo{transform:scaleY(calc(.35 + var(--pico,0)*1.1));transform-origin:100px 107px}

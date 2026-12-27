@@ -51,6 +51,18 @@ const Sonido = (() => {
     }
   }
 
+  /* ---------- Voz de Pío: la del propio dispositivo, solo si habla español ---------- */
+  const vozEs = () => { const v = window.speechSynthesis ? speechSynthesis.getVoices() : []; return v.find(x => /^es[-_]ES/i.test(x.lang)) || v.find(x => /^es/i.test(x.lang)); };
+  vozEs(); // algunos navegadores cargan las voces al pedirlas por primera vez
+  // Lee un texto y avisa al acabar. Devuelve cómo callarlo
+  function decir(texto, fin = () => {}) {
+    const v = App.estado.habla && vozEs(); let ya = false;
+    const acaba = () => { if (!ya) { ya = true; clearTimeout(id); fin(); } };
+    const id = setTimeout(acaba, v ? 2500 + texto.length * 110 : 700); // por si el navegador no avisa
+    if (v) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(texto); u.voice = v; u.lang = v.lang; u.pitch = 1.3; u.onend = u.onerror = acaba; decir.u = u; speechSynthesis.speak(u); }
+    return () => { ya = true; clearTimeout(id); if (v) speechSynthesis.cancel(); };
+  }
+
   /* ---------- Banda: batería, bajo y acordes ---------- */
   let soplo;
   function golpe(que, cuando, vol = 1) {
@@ -177,6 +189,6 @@ const Sonido = (() => {
       });
     } catch (e) { return null; }
   }
-  return { listo, callar, nota, banda, tocar, clic, piar, abrirMicro, cerrarMicro, escuchar, parar, grabar,
-    get hayMicro() { return !!(flujo && flujo.active); }, get ahora() { return listo().currentTime; } };
+  return { listo, callar, nota, banda, tocar, clic, piar, decir, abrirMicro, cerrarMicro, escuchar, parar, grabar,
+    get habla() { return !!(App.estado.habla && vozEs()); }, get hayMicro() { return !!(flujo && flujo.active); }, get ahora() { return listo().currentTime; } };
 })();

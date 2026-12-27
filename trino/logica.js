@@ -87,6 +87,20 @@ const Logica = (() => {
   }
   const estrellas = p => p >= 0.8 ? 3 : p >= 0.5 ? 2 : 1;
 
+  /* ---------- Prueba de voz ----------
+     F: por cada frase, sus lecturas [{midi|null, vol, suena}]. Orden: normal, pregunta, suave, fuerte, grave, aguda.
+     La zona sale de la altura al hablar: es una orientación, no un diagnóstico. */
+  const ZONAS = [[43.5, 'Muy grave', 'bajo'], [47, 'Grave', 'barítono'], [51.5, 'Media grave', 'tenor'], [54.5, 'Media', 'contralto'], [57.5, 'Media aguda', 'mezzosoprano'], [Infinity, 'Aguda', 'soprano']];
+  const zona = m => ZONAS.findIndex(z => m < z[0]);
+  const pct = (a, p) => { const b = [...a].sort((x, y) => x - y); return b[Math.min(b.length - 1, Math.floor(b.length * p))]; };
+  function analizarVoz(F) {
+    const T = F.map(f => f.filter(m => m.midi != null).map(m => m.midi)), habla = [...T[0], ...T[1]];
+    if (habla.length < 15) return null;
+    const todo = T.flat(), fuerza = f => mediana(f.filter(m => m.suena).map(m => m.vol)), s = fuerza(F[2]), g = fuerza(F[3]);
+    return { habla: mediana(habla), lo: pct(todo, .03), hi: pct(todo, .97),
+      melodia: T[1].length > 7 ? pct(T[1], .9) - pct(T[1], .1) : null, contraste: s && g ? 20 * Math.log10(g / s) : null };
+  }
+
   /* ---------- Fechas y racha ---------- */
   const dia = (f = new Date()) => f.getFullYear() + '-' + String(f.getMonth() + 1).padStart(2, '0') + '-' + String(f.getDate()).padStart(2, '0');
   const num = s => { const [a, m, d] = s.split('-').map(Number); return Date.UTC(a, m - 1, d) / 864e5; };
@@ -117,6 +131,6 @@ const Logica = (() => {
   }
 
   return { NOMBRES, aMidi, aHz, nombre, nombreOctava, distancia, tono, volumen, media, mediana, desvio, MARGEN,
-    puntuarMelodia, consejoMelodia, consejoNota, estrellas, dia, num, mas, MAX_PROT, revisarRacha, sumarDia };
+    puntuarMelodia, consejoMelodia, consejoNota, estrellas, ZONAS, zona, analizarVoz, dia, num, mas, MAX_PROT, revisarRacha, sumarDia };
 })();
 if (typeof module !== 'undefined') module.exports = Logica;

@@ -1,5 +1,5 @@
 /* Trino · temario. Las notas van en semitonos sobre la nota cómoda de cada persona.
-   Tipos de paso: idea, boca, respira, aire, nota, melodia, sirena, dinamica, oido, quiz, rango, libre */
+   Tipos de paso: idea, boca, respira, aire, nota, melodia, sirena, dinamica, oido, quiz, rango, voz, libre */
 const idea = (titulo, texto, dibujo, puntos) => ({ t: 'idea', titulo, texto, dibujo, puntos });
 const boca = (titulo, guia, poses, seg = 20, ritmo = 1, voz = false) => ({ t: 'boca', titulo, guia, poses, seg, ritmo, voz });
 const mel = (titulo, guia, silabas, semis, x = {}) => ({ t: 'melodia', titulo, guia, bpm: 76, ...x,
@@ -50,7 +50,43 @@ const CANCIONES = {
     [-5, [0, 1.5], [0, .5], 0, 4, [2, 1.5], [0, .5], 2, 4, [0, 1.5], [0, .5], 4, 7, [9, 3]], { bpm: 92, sube: 2 }),
 };
 
+// Prueba de voz: cada frase mide una cosa. No cambiar el orden: lo usa Logica.analizarVoz
+const FRASES = [
+  ['Hola, Pío. Hoy he venido a encontrar mi voz.', 'Con tu voz de siempre'],
+  ['¿De verdad puedo aprender? ¡Pues claro que sí!', 'Pregúntalo y contéstalo con ganas'],
+  ['Baja la voz, que el vecino está durmiendo.', 'Muy suave, pero sin susurrar'],
+  ['¡Espérame, que ya voy para allá!', 'Fuerte, como a alguien al otro lado de la calle'],
+  ['Uf, qué sueeeño tengooo.', 'Grave y con pereza, bajando la voz'],
+  ['¡Yujuuu, lo conseguííí!', 'Aguda y contenta, sin apretar'],
+];
+
 const UNIDADES = [
+  { nombre: 'Encuentra tu voz', lema: 'Lo primero, antes de cantar canciones', color: 'uva', lecciones: [
+    { id: 'u0l1', nombre: 'Por dónde se empieza', icono: 'llama', pasos: [
+      idea('Ya tienes voz de cantar', 'No es otra voz distinta. Es la tuya de hablar, con más aire y con las vocales más largas.', 'pio'),
+      idea('El orden que funciona', 'Mucha gente empieza por una canción difícil y se frustra. Nosotros vamos así:', 'postura', ['Cuerpo suelto', 'Aire abajo, en la barriga', 'Tu nota cómoda', 'Alargar la voz sin apretar', 'Y entonces, canciones']),
+      { t: 'respira', ciclo: [3, 1, 5], veces: 2 },
+      quiz('¿Qué es lo primero para cantar bien?', ['Soltar el cuerpo y respirar', 'Cantar muy fuerte', 'Llegar a notas muy agudas'], 'La fuerza y los agudos llegan después. Sin aire y con tensión, no salen.') ] },
+    { id: 'u0l2', nombre: '¿Qué voz tienes?', icono: 'micro', pasos: [
+      { t: 'voz' },
+      idea('Canta desde tu sitio', 'Una voz grave no es peor que una aguda. Cuando una canción no te va, lo normal es subirla o bajarla, y Trino ya lo hace por ti.', 'pio') ] },
+    { id: 'u0l3', nombre: 'De hablar a cantar', icono: 'boca', pasos: [
+      idea('Habla y no sueltes', 'Di «hola» y quédate en la «o»: hooola. Eso que ha sonado ya es una nota.', 'boca'),
+      { t: 'nota', s: 0, seg: 3, l: 'o' },
+      mel('Una frase en una nota', 'Dilo como un robot simpático. Todo a la misma altura.', ['Ho', 'la', 'Pí', 'o', 'soy', 'yo'], [0, 0, 0, 0, 0, [0, 2]], { bpm: 84 }),
+      mel('La misma, con melodía', 'Igual que antes, pero la voz sube un poco y vuelve.', ['Ho', 'la', 'Pí', 'o', 'soy', 'yo'], [0, 2, 4, 2, 0, [0, 2]], { bpm: 84 }),
+      quiz('Al cantar una palabra, ¿qué se alarga?', ['Las vocales', 'Las consonantes', 'Los silencios'], 'Prueba con «hola»: solo puedes quedarte en la «o» y en la «a».') ] },
+    { id: 'u0l4', nombre: 'Tu zona cómoda', icono: 'cuerpo', pasos: [
+      idea('Donde cantar no cuesta', 'Es la zona en la que podrías cantar un buen rato sin cansarte. Ahí vas a trabajar primero.', 'postura', ['El cuello está blando', 'La barbilla no se levanta', 'Podrías sonreír mientras cantas']),
+      { t: 'sirena', meta: 5, como: 'Con una «uuu» suave, sube solo hasta donde siga siendo fácil y vuelve.' },
+      { t: 'nota', s: 0, seg: 3, l: 'a' }, { t: 'nota', s: 4, seg: 3, l: 'a' },
+      quiz('Una nota aguda te aprieta la garganta. ¿Qué haces?', ['Bajar y cantar más suave', 'Empujar más', 'Levantar la barbilla'], 'Si aprieta, todavía no toca. La zona crece sola con las semanas.') ] },
+    { id: 'u0l5', nombre: 'Suena a ti', icono: 'cancion', pasos: [
+      idea('No imites a nadie', 'Copiar a tu cantante favorito enseña cosas, pero tu color de voz es solo tuyo. Búscalo con sonidos cómodos.', 'pio'),
+      boca('Busca tu zumbido', 'Mmm… hasta notar cosquillas en los labios y la nariz.', ['mm', 'mm2'], 15, 5, true),
+      idea('Tu voz grabada te sonará rara', 'Le pasa a todo el mundo. Al hablar te oyes también por dentro, a través de los huesos, y la grabación solo recoge lo de fuera.', 'pio'),
+      mel('Cántala y escúchate', 'Cuando acabes, toca «Escucharme» y busca una cosa que te guste.', ['Es', 'ta', 'es', 'mi', 'voz', 'y', 'sue', 'na', 'a', 'mí'], [0, 2, 4, 5, [7, 2], 5, 4, 2, 2, [0, 2]], { bpm: 88 }) ] },
+  ] },
   { nombre: 'Despierta la voz', lema: 'Cuerpo, aire y tu primera nota', color: 'sol', lecciones: [
     { id: 'u1l1', nombre: 'La postura', icono: 'cuerpo', pasos: [
       idea('Tu cuerpo es el instrumento', 'Antes de cantar, colócalo. Ponte de pie, que vamos a hacerlo ahora.', 'postura', ['Pies separados como los hombros', 'Rodillas sueltas, sin bloquear', 'Hombros abajo y cuello largo', 'Mirada al frente, no al móvil']),
@@ -168,6 +204,7 @@ const PRACTICAS = [
   { id: 'p-calienta', nombre: 'Calentamiento', texto: 'Labios, zumbido y sirena', min: 3, icono: 'llama', pasos: () => [
     { t: 'respira', ciclo: [4, 1, 5], veces: 2 }, boca('Vibra los labios', 'Con sonido y sin apretar.', ['trino', 'trino2'], 20, 9, true),
     boca('Zumbido', 'Mmm… busca el cosquilleo.', ['mm', 'mm2'], 20, 5, true), { t: 'sirena', meta: 7, como: '«Uuu» suave de abajo arriba y vuelta.' }] },
+  { id: 'p-voz', nombre: 'Mi tipo de voz', texto: 'Di seis frases y te escucho', min: 1, icono: 'oido', pasos: () => [{ t: 'voz' }] },
   { id: 'p-afinador', nombre: 'Afinador', texto: 'Canta libre y mira tu nota', icono: 'micro', pasos: () => [{ t: 'libre' }] },
   { id: 'p-boca', nombre: 'Gimnasia de boca', texto: 'Mandíbula, labios y lengua', min: 2, icono: 'boca', pasos: () => [
     boca('Beso y sonrisa', 'Labios hacia fuera y luego sonrisa enorme.', ['u', 'i'], 20, 1), boca('Lengua fuera', 'Hacia la barbilla y vuelta.', ['reposo', 'lengua'], 20, .6),

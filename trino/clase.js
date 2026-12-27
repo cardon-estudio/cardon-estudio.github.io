@@ -40,7 +40,7 @@ const Clase = (() => {
   }
 
   /* ---------- Abrir y avanzar ---------- */
-  const USA_MICRO = ['nota', 'melodia', 'sirena', 'dinamica', 'aire', 'rango', 'libre'];
+  const USA_MICRO = ['nota', 'melodia', 'sirena', 'dinamica', 'aire', 'rango', 'voz', 'libre'];
   async function abrir(l) {
     actual = { ...l, i: 0, notas: [], ini: Date.now() };
     const mia = actual; Sonido.listo(); mostrar();
@@ -119,12 +119,87 @@ const Clase = (() => {
     g.fillStyle = '#1C1B19'; g.beginPath(); g.arc(x + 4, y - 4, 2.6, 0, 7); g.fill();
   }
 
+  /* ---------- Prueba de voz: Pío escucha seis frases ---------- */
+  function pruebaVoz(e, fin, otra) {
+    const F = FRASES.map(() => []), quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let k = 0, oye = false, nivel = 0, lleno = 0, hecho = false, calla = null, turno = 0;
+    limpiar(); C.classList.add('oyendo'); alSalir(() => { C.classList.remove('oyendo'); turno++; calla && calla(); });
+    e.innerHTML = `<p class="cuenta"></p><p class="frase"></p><p class="como"></p><div class="orbe">${pio('normal')}</div><p class="estado" role="status"></p>`;
+    const estado = (t, c = '') => { const s = $('.estado', e); s.textContent = t; s.className = 'estado ' + c; };
+    // El halo crece con el volumen de verdad: si no suenas, se queda quieto
+    lienzo($('.orbe', e), (g, w, h) => {
+      const t = quieto ? 0 : performance.now() / 1000, R = Math.min(w, h) * .29; nivel *= .9; g.translate(w / 2, h / 2);
+      for (const [i, col] of [[2, 'rgba(143,208,245,.16)'], [1, 'rgba(143,208,245,.3)'], [0, oye || hecho ? '#8FD0F5' : '#3D6A86']]) {
+        g.beginPath();
+        for (let a = 0; a <= 72; a++) {
+          const x = a / 72 * Math.PI * 2, r = R * (1 + i * (.06 + nivel * .34) + nivel * .12) + (quieto ? 0 : R * nivel * .13 * (Math.sin(x * 3 + t * 5 + i) + Math.sin(x * 5 - t * 4)));
+          g.lineTo(Math.cos(x) * r, Math.sin(x) * r);
+        }
+        g.closePath(); g.fillStyle = col; g.fill();
+      }
+      if (lleno) { g.strokeStyle = '#FFCC1F'; g.lineWidth = 7; g.lineCap = 'round'; g.beginPath(); g.arc(0, 0, R * .93, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * lleno); g.stroke(); }
+    });
+    function pide() {
+      const mio = ++turno; oye = hecho = false; lleno = 0; F[k] = []; Sonido.parar(); calla && calla();
+      $('.cuenta', e).textContent = `Frase ${k + 1} de ${FRASES.length}`; $('.frase', e).textContent = FRASES[k][0]; $('.como', e).textContent = FRASES[k][1];
+      $('.avance i', C).style.transform = `scaleX(${k / FRASES.length})`; estado(Sonido.habla ? 'Pío te explica' : 'Prepárate');
+      const abre = () => { if (mio !== turno) return; calla && calla(); calla = null; Sonido.piar('toque'); luego(() => { if (mio === turno) escucha(); }, .35); };
+      pie(['Hablar ya', () => { abre(); }], ...(otra ? [[otra[0], otra[1], 'texto']] : []));
+      calla = Sonido.decir((k ? '' : 'Lee cada frase en voz alta. ') + FRASES[k][1] + '.', abre);
+    }
+    function escucha() {
+      if (oye) return; oye = true; estado('Te escucho', 'si');
+      const ini = Sonido.ahora; let voz = 0, ultima = 0, antes = ini, avisado = false;
+      pie(['Repetir frase', pide, 'gris'], ['Ya la he dicho', () => listo()]);
+      const listo = () => {
+        if (!oye) return; if (voz < .4) return estado('Aún no te he oído. Acércate un poco', 'no');
+        oye = false; hecho = true; lleno = 1; const mio = turno; Sonido.parar(); Sonido.piar('bien'); estado('Te he oído', 'si'); pie();
+        luego(() => { if (mio !== turno) return; if (++k < FRASES.length) pide(); else acaba(); }, .9);
+      };
+      Sonido.escuchar(m => {
+        const dt = Math.min(.1, m.t - antes); antes = m.t; nivel = Math.max(nivel, m.suena ? Math.min(1, Math.sqrt(m.vol) * 2.1) : 0);
+        F[k].push({ midi: m.midi, vol: m.vol, suena: m.suena });
+        if (m.suena) { voz += dt; ultima = m.t; lleno = Math.min(1, voz / 1.6); if (avisado) { avisado = false; estado('Te escucho', 'si'); } }
+        if (voz >= .8 && m.t - ultima > 1.1 || m.t - ini > 14 && voz >= .8) listo();
+        else if (!avisado && voz < .3 && m.t - ini > 6) { avisado = true; estado('No te oigo. Acércate un poco al micro', 'no'); }
+      });
+    }
+    function acaba() {
+      const v = L.analizarVoz(F); limpiar();
+      if (!v) {
+        e.innerHTML = `<div class="medio">${pio('triste')}<h2>No te he oído bien</h2><p>Busca un sitio sin ruido y habla a un palmo del móvil.</p></div>`;
+        return pie(['Probar otra vez', () => pruebaVoz(e, fin, otra)], ...(otra ? [[otra[0], otra[1], 'texto']] : [['Dejarlo para luego', fin, 'texto']]));
+      }
+      const S = App.estado; S.voz = v; if (!S.rango) S.raiz = Math.round(lim(v.habla, 40, 62)); guardar(); Sonido.piar('bien');
+      resultadoVoz(e, fin, () => pruebaVoz(e, fin, otra));
+    }
+    pide();
+  }
+  function resultadoVoz(e, fin, repite) {
+    e.innerHTML = `<h2>Esta es tu voz</h2>${App.tuVoz(App.estado.voz)}<p class="nota-pie">Es una orientación a partir de cómo hablas. Para saber hasta dónde llegas cantando, usa «Mi rango» en Práctica.</p>`;
+    const b = document.createElement('button'); b.className = 'oir'; b.innerHTML = icono('altavoz', 20) + 'Oír mi nota de partida'; b.onclick = () => { Sonido.listo(); Sonido.callar(); Sonido.nota(raiz(), 0, 1.6); }; $('.nota-pie', e).before(b);
+    pie(['Continuar', fin], ['Repetir la prueba', repite, 'texto']); e.scrollTop = 0;
+  }
+
   /* ---------- Ejercicios ---------- */
   const PASOS = {
     idea(p, e) {
       const d = p.dibujo === 'pio' ? pio('canta') : p.dibujo === 'boca' ? Dibujos.vocales() : Dibujos[p.dibujo]();
       e.innerHTML = `<div class="medio">${d}<h2>${p.titulo}</h2><p class="suave">${p.texto}</p>${p.puntos ? `<ul class="puntos">${p.puntos.map(x => `<li>${icono('ok')}${x}</li>`).join('')}</ul>` : ''}</div>`;
       pie(['Continuar', seguir]);
+      if (!Sonido.habla) return;
+      const b = document.createElement('button'); b.className = 'oir'; let calla = null; $('.medio', e).append(b);
+      const pon = () => { b.innerHTML = icono('altavoz', 20) + (calla ? 'Parar' : 'Que me lo lea Pío'); }; pon();
+      b.onclick = () => { if (calla) { calla(); calla = null; } else calla = Sonido.decir([p.titulo, p.texto, ...(p.puntos || [])].join('. '), () => { calla = null; pon(); }); pon(); };
+      alSalir(() => calla && calla());
+    },
+
+    voz(p, e) {
+      const S = App.estado;
+      if (S.voz) return resultadoVoz(e, seguir, () => Sonido.hayMicro ? pruebaVoz(e, seguir) : pedirMicro());
+      if (Sonido.hayMicro) return pruebaVoz(e, seguir);
+      e.innerHTML = `<div class="medio">${pio('normal')}<h2>¿Cómo es tu voz al hablar?</h2><p class="suave">Sin micrófono no puedo oírla, así que elige tú. Podrás hacer la prueba más adelante.</p><div class="ops"><button class="op" data-v="46">Grave</button><button class="op" data-v="52">Ni grave ni aguda</button><button class="op" data-v="57">Aguda</button></div></div>`;
+      e.onclick = ev => { const b = ev.target.closest('[data-v]'); if (b) { S.raiz = +b.dataset.v; guardar(); e.onclick = null; seguir(); } };
     },
 
     boca(p, e) {
@@ -440,18 +515,12 @@ const Clase = (() => {
       voz,
     ];
     function voz(fallo) {
-      const e = cab(3, `<div class="medio">${pio('canta')}<h2>¿Cómo es tu voz?</h2><p>${fallo ? 'No puedo usar el micrófono aquí. Elige tú y lo activamos luego.' : 'Déjame oírla o elige tú. Así los ejercicios quedan en tu altura.'}</p><div class="ops">${fallo ? '' : `<button class="op" data-v="oir" style="display:flex;gap:10px">${icono('micro')}Escucha mi voz</button>`}<button class="op" data-v="46">Grave</button><button class="op" data-v="52">Ni grave ni aguda</button><button class="op" data-v="57">Aguda</button></div></div>`);
+      const e = cab(3, `<div class="medio">${pio('canta')}<h2>¿Cómo es tu voz?</h2><p>${fallo ? 'No puedo usar el micrófono aquí. Elige tú y lo activamos luego.' : 'Léeme seis frases y te digo qué tipo de voz tienes. Es más o menos un minuto.'}</p><div class="ops">${fallo ? '' : `<button class="op" data-v="oir" style="display:flex;align-items:center;gap:10px;background:var(--sol)">${icono('micro')}Empezar la prueba</button>`}<button class="op" data-v="46">Grave</button><button class="op" data-v="52">Ni grave ni aguda</button><button class="op" data-v="57">Aguda</button></div></div>`);
       elige(e, async v => {
         if (v !== 'oir') { S.raiz = +v; return ir(4); }
         if (await Sonido.abrirMicro() !== 'ok') return voz(true);
         S.micro = true; guardar();
-        cab(3, `<div class="medio">${pio('normal')}<h2>Di «aaa» en una nota cómoda</h2><p>Como cuando el médico te mira la garganta. Aguántala un par de segundos.</p><p class="grande">–</p><div class="barrita"><i style="background:#1C1B19"></i></div></div>`);
-        let q = []; pie(['Elegir a mano', () => { limpiar(); Sonido.cerrarMicro(); voz(); }, 'texto']);
-        Sonido.escuchar(m => {
-          if (m.midi == null) return; q.push(m.midi); if (q.length > 12 && Math.abs(m.midi - L.mediana(q)) > 4) q = [];
-          if (!q.length) return; $('.grande', C).textContent = L.nombre(m.midi); $('.barrita i', C).style.transform = `scaleX(${Math.min(1, q.length / 55)})`;
-          if (q.length >= 55) { S.raiz = Math.round(lim(L.mediana(q) - 2, 40, 62)); ir(4); }
-        });
+        pruebaVoz(cab(3, ''), () => ir(4), ['Elegir a mano', () => { limpiar(); Sonido.cerrarMicro(); voz(); }]);
       });
     }
     P[4] = () => { Sonido.cerrarMicro(); cab(4, `<div class="medio">${pio('fiesta')}<h2>Todo listo</h2><p>Tu nota de partida es ${L.nombreOctava(S.raiz)}. Si algo queda alto o bajo, se cambia en Progreso.</p><p>Canta una clase al día y tu racha irá creciendo.</p></div>`); pie(['Vamos', acabar, 'oscuro']); };

@@ -3,7 +3,7 @@ const App = (() => {
   const CLAVE = 'trino.v1', { icono, pio, ROPA } = Dibujos, L = Logica;
   const $ = (s, d = document) => d.querySelector(s);
   const base = () => ({ v: 1, listo: false, bienvenida: 0, motivo: '', meta: 5, raiz: 50, micro: false, hechas: {}, dias: {}, racha: 0, mejor: 0, ultimo: null,
-    protectores: 1, protegidos: [], semillas: 0, ropa: [], puesta: null, rango: null, aire: 0, cascos: false, sonidos: true });
+    protectores: 1, protegidos: [], semillas: 0, ropa: [], puesta: null, rango: null, aire: 0, cascos: false, sonidos: true, habla: true, voz: null });
   let estado = base(), vista = 'aprender', aviso = null, mesVisto = 0;
   function cargar() {
     let s = null;
@@ -80,7 +80,7 @@ const App = (() => {
 
   /* ---------- Práctica ---------- */
   function practicar() {
-    const col = ['sol', 'cielo', 'coral', 'hoja', 'uva', 'cielo', 'coral', 'sol'];
+    const col = ['sol', 'uva', 'cielo', 'coral', 'hoja', 'uva', 'cielo', 'coral', 'sol'];
     return `<div class="pagina"><h1>Práctica</h1><p class="suave">Lo que te apetezca hoy. También cuenta para la racha.</p>
       <div class="fichas">${PRACTICAS.map((p, i) => `<button class="ficha ${col[i]}" data-practica="${p.id}">${icono(p.icono, 30)}<b>${p.nombre}</b><span>${p.texto}${p.min ? ` · ${p.min} min` : ''}</span></button>`).join('')}</div></div>`;
   }
@@ -188,6 +188,17 @@ const App = (() => {
     for (let m = 36; m <= 84; m++) t += `<i class="${[1, 3, 6, 8, 10].includes(m % 12) ? 'n' : ''} ${m >= Math.round(a) && m <= Math.round(b) ? 'si' : ''}"></i>`;
     return `<div class="teclas" aria-hidden="true">${t}</div><p>De <b>${L.nombreOctava(a)}</b> a <b>${L.nombreOctava(b)}</b>, ${Math.round(b - a)} semitonos.</p><button class="boton gris" style="margin-top:12px" data-practica="p-rango">Medir otra vez</button>`;
   }
+  // Resumen de la prueba de voz, en Progreso y al terminarla
+  function tuVoz(v) {
+    const z = L.zona(v.habla), m = Math.max(3, Math.min(97, (v.habla - 40) / 21 * 100)), d = Math.round(v.hi - v.lo);
+    const R = [['Al hablar', `Tu voz se mueve alrededor de ${L.nombreOctava(v.habla)}.`]];
+    if (v.melodia != null) R.push(['Entonación', v.melodia < 4 ? 'Hablas bastante plano. Exagerar la melodía te ayudará a cantar.' : v.melodia < 9 ? 'Subes y bajas con naturalidad. Buena base para cantar.' : 'Muy expresiva: ya usas la voz como una melodía.']);
+    if (v.contraste != null) R.push(['Suave y fuerte', v.contraste < 5 ? 'Casi no cambias de volumen. Lo entrenamos en «Control».' : v.contraste < 14 ? 'Controlas bien la diferencia entre suave y fuerte.' : 'Mucha diferencia entre suave y fuerte. Tienes potencia.']);
+    if (d >= 5) R.push(['Recorrido', `De ${L.nombreOctava(v.lo)} a ${L.nombreOctava(v.hi)} hablando. Cantando suele ser más.`]);
+    return `<div class="tuvoz"><h3>Voz ${L.ZONAS[z][1].toLowerCase()}</h3><p>Cerca de la zona de ${L.ZONAS[z][2]}</p>
+      <div class="escala" aria-hidden="true"><i style="left:${m}%"></i></div><div class="extremos" aria-hidden="true"><span>Grave</span><span>Aguda</span></div>
+      <dl>${R.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div>`;
+  }
   const incrustada = (() => { try { return window.top !== window; } catch (e) { return true; } })();
   function progreso() {
     const total = Math.round(Object.values(estado.dias).reduce((a, b) => a + b, 0)), hechas = TODAS.filter(l => estado.hechas[l.id]).length;
@@ -197,13 +208,13 @@ const App = (() => {
       ${calendario()}
       <ul class="lista" style="margin-top:12px"><li class="fila"><span style="color:#3E8FBF;flex:none">${icono('escudo', 28)}</span><span><b>Protectores: ${estado.protectores} de ${L.MAX_PROT}</b><small>Salvan la racha si un día no puedes. Ganas uno cada 7 días.</small></span></li></ul>
       <dl class="datos"><div><dt>Mejor racha</dt><dd>${dias(estado.mejor)}</dd></div><div><dt>Tiempo cantado</dt><dd>${total} min</dd></div><div><dt>Clases</dt><dd>${hechas} de ${TODAS.length}</dd></div><div><dt>Aire en «sss»</dt><dd>${estado.aire ? estado.aire.toFixed(1).replace('.', ',') + ' s' : 'Sin medir'}</dd></div></dl>
-      <h2>Tu voz</h2>${teclado()}
+      <h2>Tu voz</h2>${estado.voz ? tuVoz(estado.voz) : ''}<button class="boton ${estado.voz ? 'gris' : ''}" style="margin:12px 0 26px" data-practica="p-voz">${icono('micro')}${estado.voz ? 'Ver o repetir la prueba' : 'Descubrir mi tipo de voz'}</button>${teclado()}
       <h2>Vestuario de Pío</h2><p class="suave" style="margin-bottom:12px">Tienes ${estado.semillas} semillas. Las ganas en cada clase.</p>
       <div class="ropa">${Object.entries(ROPA).map(([k, r]) => { const mia = estado.ropa.includes(k); return `<button data-ropa="${k}" aria-pressed="${estado.puesta === k}">${pio('normal', k)}${r.nombre}<small>${mia ? (estado.puesta === k ? 'Puesto' : 'Ponérselo') : icono('grano', 16) + r.precio}</small></button>`; }).join('')}</div>
       <h2>Ajustes</h2><ul class="lista">
         <li class="ajuste"><label for="meta">Meta diaria</label><select id="meta">${[5, 10, 15, 20].map(m => `<option value="${m}" ${m === estado.meta ? 'selected' : ''}>${m} minutos</option>`).join('')}</select></li>
         <li class="ajuste"><label for="raiz">Tu nota cómoda<small>Todos los ejercicios parten de ella</small></label><select id="raiz">${Array.from({ length: 26 }, (_, i) => 40 + i).map(m => `<option value="${m}" ${m === estado.raiz ? 'selected' : ''}>${L.nombreOctava(m)}</option>`).join('')}</select></li>
-        ${sw('cascos', 'Uso auriculares', 'La guía suena también mientras cantas')}${sw('sonidos', 'Sonidos de Pío', 'Pía cuando aciertas')}
+        ${sw('cascos', 'Uso auriculares', 'La guía suena también mientras cantas')}${sw('sonidos', 'Sonidos de Pío', 'Pía cuando aciertas')}${sw('habla', 'Pío habla', 'Te guía en la prueba de voz y lee las explicaciones')}
         ${incrustada ? '' : `<li class="ajuste"><label for="hora">Recordatorio diario<small>Se añade a tu calendario</small></label><input type="time" id="hora" value="19:00"></li><li><button class="fila" data-recordar><span><b>Añadir al calendario</b></span>${icono('flecha', 20)}</button></li>`}
         <li><button class="fila" data-borrar style="color:var(--mal)"><span><b>Empezar de cero</b></span></button></li></ul>
       <p class="suave" style="margin-top:16px;font-size:15px">Tu voz se analiza en este dispositivo y no se envía a ningún sitio. El progreso se guarda en este navegador.</p></div>`;
@@ -255,7 +266,7 @@ const App = (() => {
     });
     document.addEventListener('change', e => {
       const { id, value, checked } = e.target;
-      if (id === 'meta' || id === 'raiz') estado[id] = +value; else if (id === 'cascos' || id === 'sonidos') estado[id] = checked; else return;
+      if (id === 'meta' || id === 'raiz') estado[id] = +value; else if (id === 'cascos' || id === 'sonidos' || id === 'habla') estado[id] = checked; else return;
       guardar();
     });
     document.addEventListener('visibilitychange', () => { if (!document.hidden && $('#clase').hidden && !$('#hoja').open) { revisar(); pintar(true); } });
@@ -263,5 +274,5 @@ const App = (() => {
     if (!estado.listo) Clase.bienvenida();
     if (!incrustada && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
   }
-  return { get estado() { return estado; }, $, guardar, hoja, volver, arrancar, dias, estrellitas, minHoy };
+  return { get estado() { return estado; }, $, guardar, hoja, tuVoz, volver, arrancar, dias, estrellitas, minHoy };
 })();
