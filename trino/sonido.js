@@ -74,12 +74,14 @@ const Sonido = (() => {
     synth: [4, [0, 1, 2, 3], [1, 3], [.5, 1.5, 2.5, 3.5], [0, .5, 1, 1.5, 2, 2.5, 3, 3.5], 'arpegio'],
     dembow: [4, [0, 1, 2, 3], [.75, 1.5, 2.75, 3.5], [.5, 1.5, 2.5, 3.5], [0, 1.5, 2, 3.5], 'golpes'],
     rock: [4, [0, 2, 2.5], [1, 3], [0, .5, 1, 1.5, 2, 2.5, 3, 3.5], [0, .5, 1, 1.5, 2, 2.5, 3, 3.5], 'rock'],
+    soul: [4, [0, 1.5, 2.5], [1, 3], [0, .5, 1, 1.5, 2, 2.5, 3, 3.5], [0, 1.5, 2.5], 'golpes'],
+    disco: [4, [0, 1, 2, 3], [1, 3], [.5, 1.5, 2.5, 3.5], [0, .5, 1, 1.5, 2, 2.5, 3, 3.5], 'arpegio'],
     balada: [4, [0, 2.5], [2], [1, 3], [0, 2], 'arpegio'], vals: [3, [0], [], [1, 2], [0], 'vals'],
   };
   // Lista de sonidos de la banda: [segundo, función]. entera=false deja solo el ritmo, que no confunde al micrófono
   function banda(acordes, estilo, tonica, pulso, entera) {
     const [compas, bombo, caja, plato, bajo, modo] = RITMOS[estilo], E = [], pon = (p, f) => E.push([p * pulso, f]);
-    const total = acordes.reduce((a, x) => a + x.d, 0), ini = estilo === 'vals' ? acordes[0].d % 3 : 0;
+    const total = acordes.reduce((a, x) => a + x.d, 0), ini = acordes[0].d % compas; // si el primer acorde no llena el compás, es anacrusa
     for (let c = ini; c < total; c += compas) {
       for (const x of plato) if (c + x < total) pon(c + x, q => golpe('plato', q, entera ? 1 : 1.3));
       for (const x of caja) if (c + x < total) pon(c + x, q => golpe('caja', q, estilo === 'balada' ? .5 : entera ? 1 : .5));
@@ -90,7 +92,7 @@ const Sonido = (() => {
       for (const a of acordes) {
         const r = tonica + a.r, B = 36 + ((r % 12) + 12 - 0) % 12, K = 55 + ((r - 55) % 12 + 12) % 12, tr = [K, K + (a.menor ? 3 : 4), K + 7], v = (n, at, d, t, vol, co) => pon(p + at, q => tecla(n, q, d * pulso, t, vol, co));
         for (let c = 0; c < a.d; c += compas) {
-          for (const x of bajo) if (c + x < a.d) v(B, c + x, bajo.length > 4 ? .45 : 1.2, estilo === 'synth' || estilo === 'rock' ? 'sawtooth' : 'triangle', bajo.length > 4 ? .13 : .3, 480);
+          for (const x of bajo) if (c + x < a.d) v(B, c + x, bajo.length > 4 ? .45 : 1.2, bajo.length > 4 ? 'sawtooth' : 'triangle', bajo.length > 4 ? .13 : .3, 480);
           const len = Math.min(compas, a.d - c);
           if (modo === 'arpegio') { for (let x = 0; x < len; x += .5) v([...tr, K + 12][(x * 2) % 4], c + x, .7, 'triangle', .1, 2600); for (const n of tr) v(n, c, len, 'sawtooth', .022, 900); }
           if (modo === 'golpes') for (const x of [.5, 1.5, 2.5, 3.5]) if (x < len) for (const n of tr) v(n + 12, c + x, .3, 'triangle', .06, 2400);

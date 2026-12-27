@@ -88,10 +88,12 @@ const App = (() => {
   /* ---------- Canciones ---------- */
   const marca = c => estado.hechas[c.id] ? `<span class="marca" role="img" aria-label="${estado.hechas[c.id]} de 3 estrellas">${estrellitas(estado.hechas[c.id], 15)}</span>` : '';
   const tapa = c => `<button class="tapa" data-cancion="${c.id}"><span class="arte">${Portadas.ver(c)}${marca(c)}</span><b>${esc(c.nombre)}</b><small>${c.genero}</small></button>`;
+  const cartel = L => `<div class="cartel">${L.map(c => `<button data-cancion="${c.id}" style="background:${c.fondo}"><span class="arte">${Portadas.ver(c)}${marca(c)}</span><span class="txt"><b>${c.nombre}</b><small>${c.genero} · ${c.nivel}</small>${c.reto ? `<small class="reto">${c.reto}</small>` : ''}</span></button>`).join('')}</div>`;
   function canciones() {
-    const O = Repertorio.LISTA.filter(c => c.original), K = Repertorio.LISTA.filter(c => !c.original), mias = Repertorio.mias();
+    const O = Repertorio.LISTA.filter(c => c.original), I = Repertorio.LISTA.filter(c => c.ingles), K = Repertorio.LISTA.filter(c => !c.original && !c.ingles), mias = Repertorio.mias();
     return `<div class="pagina disco"><h1>Canciones</h1>
-      <div class="cartel">${O.map(c => `<button data-cancion="${c.id}" style="background:${c.fondo}"><span class="arte">${Portadas.ver(c)}${marca(c)}</span><span class="txt"><b>${c.nombre}</b><small>${c.genero} · ${c.nivel}</small></span></button>`).join('')}</div>
+      <h2 class="primero">En inglés y con nivel</h2>${cartel(I)}
+      <h2>En español</h2>${cartel(O)}
       <h2>Tus canciones</h2>${mias.length ? `<div class="rejilla" style="margin-bottom:18px">${mias.map(tapa).join('')}</div>` : ''}<button class="fila anadir" data-anadir><span class="redondo mas">${icono('mas')}</span><span><b>Añadir canción</b><small>Desde un karaoke, un audio o tu voz</small></span>${icono('flecha', 20)}</button>
       <h2>Clásicos</h2><div class="rejilla">${K.map(tapa).join('')}</div></div>`;
   }
@@ -99,7 +101,7 @@ const App = (() => {
     const c = Repertorio.buscar(id); if (!c) return;
     const P = Repertorio.partes(c), sw = (i, t, s, v) => `<li class="ajuste"><label for="${i}">${t}<small>${s}</small></label><input class="inter" type="checkbox" role="switch" id="${i}" ${v ? 'checked' : ''}></li>`;
     let parte = -1, dejar = null, id2 = 0;
-    hoja(`<div class="tema" style="--f:${c.fondo}"><div class="arte">${Portadas.ver(c)}</div><div><h2 id="hoja-t">${esc(c.nombre)}</h2><p>${c.genero}${c.nivel ? '. ' + c.nivel : ''}</p><button class="oir" id="k-oir">${icono('altavoz', 20)}<span>Escuchar</span></button></div></div>
+    hoja(`<div class="tema" style="--f:${c.fondo}"><div class="arte">${Portadas.ver(c)}</div><div><h2 id="hoja-t">${esc(c.nombre)}</h2><p>${c.genero}${c.nivel ? '. ' + c.nivel : ''}${c.reto ? '. ' + c.reto : ''}</p><button class="oir" id="k-oir">${icono('altavoz', 20)}<span>Escuchar</span></button></div></div>
       ${P.length ? `<div class="trozos" role="group" aria-label="Qué cantar">${['Entera', ...P].map((x, i) => `<button data-parte="${i - 1}" aria-pressed="${!i}">${x}</button>`).join('')}</div>` : ''}
       <ul class="lista">${sw('k-cascos', 'Llevo auriculares', 'Suena toda la banda mientras cantas', estado.cascos)}${sw('k-lento', 'Más despacio', 'Para aprenderla sin agobios', false)}</ul>
       <button class="boton" data-a="ya">${icono('micro')}Cantar</button>${c.mia ? '<button class="boton texto" data-a="fuera">Borrar canción</button>' : ''}`, {
@@ -112,7 +114,7 @@ const App = (() => {
     $('#k-cascos').onchange = e => { estado.cascos = e.target.checked; guardar(); };
     bo.onclick = () => {
       if (dejar) return calla();
-      Sonido.listo(); const q = parte < 0 && c.partes && c.partes.length > 2 ? c.partes.findIndex(x => x[0] === 'Estribillo') : Math.max(0, parte), p = Repertorio.pasos(c, P.length ? q : -1, $('#k-lento').checked ? .72 : 1)[0], b = 60 / p.bpm; let t = 0;
+      Sonido.listo(); const q = parte < 0 && c.partes && c.partes.length > 2 ? c.partes.findIndex(x => x[0] === 'Estribillo' || x[0] === 'Chorus' || x[0] === 'El agudo') : Math.max(0, parte), p = Repertorio.pasos(c, P.length ? q : -1, $('#k-lento').checked ? .72 : 1)[0], b = 60 / p.bpm; let t = 0;
       const E = p.notas.map(n => { const i = n.i != null ? n.i : t; t = i + n.d; return [i * b, w => Sonido.nota(estado.raiz + n.s + (p.sube || 0), w, n.d * b * .96, .26)]; });
       if (p.acordes) E.push(...Sonido.banda(p.acordes, p.estilo, estado.raiz + (p.sube || 0), b, true));
       dejar = Sonido.tocar(E, Sonido.ahora + .2); bo.lastElementChild.textContent = 'Parar'; id2 = setTimeout(calla, (t * b + 1) * 1000);

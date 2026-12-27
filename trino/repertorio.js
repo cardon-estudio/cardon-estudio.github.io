@@ -24,6 +24,25 @@ const Repertorio = (() => {
       ['Estrofa', RATO, 'Que-/4/.5 da/4/.5 ca-/4/.5 fé~en/5/.5 la/4/.5 me-/2/.5 sa/0/1 y/0/.5 llue-/0/.5 ve~en/0/.5 el/2/.5 co-/0/.5 ra-/-3/.5 zón/0/1 tu/5/.5 cha-/5/.5 que-/5/.5 ta~en/7/.5 la/5/.5 si-/4/.5 lla/0/1 y~es-/2/.5 ta/2/.5 can-/4/1 ción/2/2'],
       ['Estribillo', RATO, 'Qué-/7/1 da-/7/.5 te~un/5/.5 ra-/4/.5 to/2/.5 más/4/1 que~el/4/.5 mun-/4/.5 do/4/.5 pue-/5/.5 de~es-/4/.5 pe-/2/.5 rar/0/1 qué-/9/.5 da-/9/.5 te~y/9/.5 can-/7/.5 ta/5/.5 con-/5/.5 mi-/4/.5 go/0/.5 has-/2/.5 ta/2/.5 que/4/.5 sal-/5/.5 ga~el/4/.5 sol/2/1.5'],
       ['Final', '0M/4 9m/4 5M/2 7M/4 0M/2', 'Qué-/7/1 da-/7/.5 te~un/5/.5 ra-/4/.5 to/2/.5 más/4/1 _/4 que/5/.5 sin/5/.5 ti/9/1 no/7/.5 sue-/5/.5 na~i-/4/.5 gual/2/.5 la/2/1 can-/2/1 ción/0/2'] ] },
+    { id: 'c-glass', nombre: 'Glass Heart', genero: 'Power ballad', nivel: 'Difícil', reto: 'Salto de una octava y notas largas', estilo: 'balada', bpm: 70, fondo: '#3A2140', acento: '#FFB3C7', ingles: true, partes: [
+      ['Verse', '0M/4 7M/4 9m/4 5M/4', 'You/-5/.5 left/0/.5 your/0/.5 coat/4/1 be-/2/.5 hind/0/1 the/-1/.5 door/2/2.5 _/1 and/0/.5 I/0/.5 still/4/.5 hear/4/.5 foot-/7/1 steps/4/1 on/5/.5 the/4/.5 floor/0/2 _/1'],
+      ['Chorus', '0M/4 7M/4 9m/4 5M/4', 'Glass/0/1 heart/12/3 break-/11/.5 ing/11/.5 in/9/.5 the/7/.5 light/7/2 but/4/.5 I/7/.5 still/9/1 shi-/12/1 ine/9/1 all/9/.5 through/9/.5 the/7/.5 ni-/5/.5 i-/7/.5 ight/9/1.5'],
+      ['Final', '0M/4 7M/4 9m/4 5M/2 7M/2 0M/4', 'Glass/0/1 heart/12/3 hold-/11/.5 ing/11/.5 on/9/.5 so/7/.5 tight/7/2 you/4/.5 can/7/.5 hear/9/1 it/7/.5 ring/12/1.5 one/9/1 more/9/1 ti-/11/1 i-/7/1 ime/12/4'] ] },
+    { id: 'c-caller', nombre: 'Midnight Caller', genero: 'R&B', nivel: 'Experto', reto: 'Adornos: varias notas en una sílaba', estilo: 'soul', bpm: 80, fondo: '#142B4D', acento: '#F7C65B', ingles: true, partes: [
+      ['Verse', '0m/4 5m/4 8M/4 7M/4', 'Ring-/0/.5 ing/3/.5 at/5/.5 my/7/.5 win-/10/.5 dow/7/.5 a-/5/.5 gain/7/.5 say-/8/.5 ing/8/.5 you/7/.5 for-/5/.5 got/3/.5 my/3/.5 name/0/1 but/0/.5 the/0/.5 way/3/.5 you/3/.5 smi-/8/.5 i-/7/.5 ile/3/1 gi-/2/.5 ives/5/.5 it/2/.5 a-/-1/.5 way/2/2'],
+      ['Chorus', '0m/4 5m/4 8M/4 7M/4', 'Mid-/7/.5 night/12/1.5 call-/10/.5 er/7/1.5 don’t/8/.5 you/8/.5 ha-/12/.5 a-/10/.5 ang/8/.5 up/5/1.5 I’m/3/.5 al-/3/.5 read-/8/.5 y/7/.5 fall-/8/1 ing/3/1 o-/11/.5 o-/12/.5 o-/11/.5 ver/7/.5 you/7/2'],
+      ['Final', '0m/4 5m/4 8M/2 7M/2 0m/4', 'Mid-/7/.5 night/12/1.5 call-/10/.5 er/7/1.5 stay/8/.5 on/8/.5 the/7/.5 li-/8/.5 i-/10/.5 ine/12/1.5 till/12/.5 the/10/.5 morn-/8/.5 ing/7/.5 comes/7/1 ba-/5/.5 by/2/.5 call/3/1 me/0/3'] ] },
+    { id: 'c-skyline', nombre: 'Run the Skyline', genero: 'Dance pop', nivel: 'Experto', reto: 'Frases rápidas y un falsete arriba', estilo: 'disco', bpm: 116, fondo: '#5A1446', acento: '#6FE3D2', ingles: true, partes: [
+      ['Verse', '0m/4 8M/4 3M/4 10M/4', 'Shoes/0/.5 in/0/.5 my/0/.5 hand/3/.5 and/3/.5 the/2/.5 street/0/.5 is/0/.5 ours/3/1 _/.5 got/0/.5 no/0/.5 map/3/.5 but/3/.5 the/2/.5 stars/3/1 tell/3/.5 me/5/.5 now/7/1 _/1 run/5/.5 run/5/.5 run/5/.5 run/2/.5 a-/3/.5 way/2/1.5'],
+      ['Chorus', '0m/4 8M/4 3M/4 10M/4', 'Run/7/1 the/7/.5 sky-/12/1.5 line/7/1 till/8/.5 we/8/.5 touch/12/1 the/10/.5 blue/8/1.5 hi-/10/.5 igh/15/2 oh/14/.5 oh/10/1 no-/10/.5 thing/10/.5 left/10/.5 to/8/.5 lose/5/2'],
+      ['Final', '0m/4 8M/4 3M/4 10M/4 0m/4', 'Run/7/1 the/7/.5 sky-/12/1.5 line/7/1 till/8/.5 we/8/.5 catch/12/1 the/10/.5 light/8/1.5 hi-/10/.5 igh/15/2 oh/14/.5 oh/10/1 you/10/.5 and/10/.5 me/10/.5 to-/8/.5 night/10/2 run/12/4'] ] },
+    { id: 'c-smoke', nombre: 'Smoke and Rain', genero: 'Blues lento', nivel: 'Difícil', reto: 'Bajar por medios tonos sin desafinar', estilo: 'vals', bpm: 104, fondo: '#1E2F3A', acento: '#FFA45C', ingles: true, partes: [
+      ['Verse', '0m/6 5m/6 8M/6 7M/6', 'Smoke/0/2 and/3/1 rain/7/3 on/8/1 the/7/1 old/6/1 back/5/1 road/0/2 ra-/3/1 di-/2/1 o/0/1 hum-/3/2 ming/0/1 soft/2/1 and/2/1 a-/-1/1 lone/2/3'],
+      ['Chorus', '0m/6 5m/6 8M/6 7M/3 0m/3', 'Pour/12/2 down/10/1 on/7/1 me/7/2 wash/8/1 it/7/1 a-/6/1 way/5/3 all/3/1 that/3/1 I/8/1 car-/12/2 ry/8/1 goes/7/1 with/5/1 the/2/1 rain/0/3'] ] },
+    { id: 'c-danny', nombre: 'Danny Boy', genero: 'Tradicional irlandesa', nivel: 'Experto', reto: 'Mucho rango y un agudo de los famosos', estilo: 'balada', bpm: 76, fondo: '#17513F', acento: '#FFD98A', ingles: true, partes: [
+      ['But come ye back', '0M/3 0M/4 7M/2 5M/2 0M/4 7M/1', 'But/7/1 come/9/1 ye/11/1 back/12/3 when/11/1 sum-/11/1 mer’s/9/1 in/7/1 the/9/1 mea-/7/1 ea-/4/1 dow/0/2 _/1'],
+      ['El agudo', '0M/3 0M/4 5M/4 0M/4 7M/1', '’Tis/7/1 I’ll/7/1 be/7/1 here/16/3 in/14/1 sun-/14/1 shine/12/1 or/9/1 in/12/1 sha-/7/1 a-/4/1 dow/0/2 _/1'],
+      ['Final', '0M/3 0M/4 0M/2 7M/2 5M/2 7M/2 0M/4', 'Oh/-1/1 Dan-/0/1 ny/2/1 boy/4/3 oh/9/1 Dan-/7/1 ny/4/1 boy/2/2 I/0/1 love/-3/1 you/-1/2 so/0/4'] ] },
     { id: 'c-casa', nombre: 'House of the Rising Sun', genero: 'Folk, tradicional', nivel: 'Media', estilo: 'vals', bpm: 116, fondo: '#40210F', acento: '#FF8A3D', partes: [
       ['Primera frase', '0m/1 0m/3 3M/3 5M/3 8M/3 0m/3 3M/3 7M/3', 'There/0/1 is/0/1 a/2/1 house/3/1 in/7/1 New/5/2 Or-/0/1 leans/0/2 _/2 they/12/1 call/12/1 the/12/1 Ris-/10/1 ing/7/1 Sun/7/2 _/3'] ] },
     { id: 'c-feria', nombre: 'Scarborough Fair', genero: 'Folk, tradicional', nivel: 'Difícil', estilo: 'vals', bpm: 112, fondo: '#234A33', acento: '#F2B8C6', partes: [
@@ -47,7 +66,7 @@ const Repertorio = (() => {
     const ps = parte < 0 ? c.partes : [c.partes[parte]], todas = [], ac = []; let t = 0;
     for (const [, a, l] of ps) { const { r } = notas(l), A = acordes(a); todas.push(...r.map(n => ({ ...n, i: n.i + t }))); ac.push(...A); t += A.reduce((s, x) => s + x.d, 0); }
     const orden = c.partes.flatMap(p => notas(p[2]).r.map(n => n.s)).sort((a, b) => a - b);
-    return [{ t: 'melodia', titulo: parte < 0 ? c.nombre : `${c.nombre}: ${ps[0][0].toLowerCase()}`, guia: '', bpm: c.bpm * vel, sube: 5 - orden[orden.length >> 1], notas: todas, acordes: ac, estilo: c.estilo, tema }];
+    return [{ t: 'melodia', titulo: parte < 0 ? c.nombre : `${c.nombre}: ${ps[0][0].toLowerCase()}`, guia: c.reto ? c.reto + '.' : '', bpm: c.bpm * vel, sube: 5 - orden[orden.length >> 1], notas: todas, acordes: ac, estilo: c.estilo, tema }];
   }
   const partes = c => c.notas ? Canciones.partes(c.notas).map((_, i) => 'Parte ' + (i + 1)) : c.sueltas ? (c.sueltas.length > 1 ? c.sueltas.map((_, i) => 'Parte ' + (i + 1)) : []) : c.partes.length > 1 ? c.partes.map(p => p[0]) : [];
   const COL = [['#1D4E63', '#FFCC1F'], ['#6B2338', '#FFB59A'], ['#2A5136', '#F4E38C'], ['#3C3A6E', '#9AD8F5']];
