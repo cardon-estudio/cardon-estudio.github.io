@@ -74,6 +74,7 @@ const Sonido = (() => {
     synth: [4, [0, 1, 2, 3], [1, 3], [.5, 1.5, 2.5, 3.5], [0, .5, 1, 1.5, 2, 2.5, 3, 3.5], 'arpegio'],
     dembow: [4, [0, 1, 2, 3], [.75, 1.5, 2.75, 3.5], [.5, 1.5, 2.5, 3.5], [0, 1.5, 2, 3.5], 'golpes'],
     rock: [4, [0, 2, 2.5], [1, 3], [0, .5, 1, 1.5, 2, 2.5, 3, 3.5], [0, .5, 1, 1.5, 2, 2.5, 3, 3.5], 'rock'],
+    funk: [4, [0, 1.5, 2], [1, 3], [0, .5, 1, 1.5, 2, 2.5, 3, 3.5], [0, .75, 1.5, 2.5, 3.25, 3.5], 'funk'],
     soul: [4, [0, 1.5, 2.5], [1, 3], [0, .5, 1, 1.5, 2, 2.5, 3, 3.5], [0, 1.5, 2.5], 'golpes'],
     disco: [4, [0, 1, 2, 3], [1, 3], [.5, 1.5, 2.5, 3.5], [0, .5, 1, 1.5, 2, 2.5, 3, 3.5], 'arpegio'],
     balada: [4, [0, 2.5], [2], [1, 3], [0, 2], 'arpegio'], vals: [3, [0], [], [1, 2], [0], 'vals'],
@@ -96,6 +97,8 @@ const Sonido = (() => {
           const len = Math.min(compas, a.d - c);
           if (modo === 'arpegio') { for (let x = 0; x < len; x += .5) v([...tr, K + 12][(x * 2) % 4], c + x, .7, 'triangle', .1, 2600); for (const n of tr) v(n, c, len, 'sawtooth', .022, 900); }
           if (modo === 'golpes') for (const x of [.5, 1.5, 2.5, 3.5]) if (x < len) for (const n of tr) v(n + 12, c + x, .3, 'triangle', .06, 2400);
+          // Funk: bajo que salta a la octava y golpes de metales con séptima
+          if (modo === 'funk') { for (const x of [.75, 2.5]) if (x < len) v(B + 12, c + x, .2, 'sawtooth', .1, 900); for (const x of [.5, 1.75, 3.5]) if (x < len) for (const n of [...tr, K + 10]) v(n + 12, c + x, .22, 'sawtooth', .04, 3200); }
           if (modo === 'rock') for (let x = 0; x < len; x += .5) for (const n of [K - 12, K - 5, K]) v(n, c + x, .45, 'sawtooth', x % 2 ? .035 : .055, 1700);
           if (modo === 'vals') for (let x = 0; x < len; x += .5) v([...tr, K + 12, tr[2], tr[1]][(x * 2) % 6], c + x, .9, 'triangle', .11, 2200);
         }

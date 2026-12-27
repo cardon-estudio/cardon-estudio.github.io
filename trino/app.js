@@ -80,7 +80,7 @@ const App = (() => {
 
   /* ---------- Práctica ---------- */
   function practicar() {
-    const col = ['sol', 'cielo', 'coral', 'hoja', 'uva', 'cielo', 'coral'];
+    const col = ['sol', 'cielo', 'coral', 'hoja', 'uva', 'cielo', 'coral', 'sol'];
     return `<div class="pagina"><h1>Práctica</h1><p class="suave">Lo que te apetezca hoy. También cuenta para la racha.</p>
       <div class="fichas">${PRACTICAS.map((p, i) => `<button class="ficha ${col[i]}" data-practica="${p.id}">${icono(p.icono, 30)}<b>${p.nombre}</b><span>${p.texto}${p.min ? ` · ${p.min} min` : ''}</span></button>`).join('')}</div></div>`;
   }
@@ -92,7 +92,8 @@ const App = (() => {
   function canciones() {
     const O = Repertorio.LISTA.filter(c => c.original), I = Repertorio.LISTA.filter(c => c.ingles), K = Repertorio.LISTA.filter(c => !c.original && !c.ingles), mias = Repertorio.mias();
     return `<div class="pagina disco"><h1>Canciones</h1>
-      <h2 class="primero">En inglés y con nivel</h2>${cartel(I)}
+      <h2 class="primero">Funk y soul en inglés</h2>${cartel(I.filter(c => c.funk))}
+      <h2>Más en inglés, con nivel</h2>${cartel(I.filter(c => !c.funk))}
       <h2>En español</h2>${cartel(O)}
       <h2>Tus canciones</h2>${mias.length ? `<div class="rejilla" style="margin-bottom:18px">${mias.map(tapa).join('')}</div>` : ''}<button class="fila anadir" data-anadir><span class="redondo mas">${icono('mas')}</span><span><b>Añadir canción</b><small>Desde un karaoke, un audio o tu voz</small></span>${icono('flecha', 20)}</button>
       <h2>Clásicos</h2><div class="rejilla">${K.map(tapa).join('')}</div></div>`;

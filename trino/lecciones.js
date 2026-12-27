@@ -177,4 +177,17 @@ const PRACTICAS = [
   { id: 'p-oido', nombre: 'Oído', texto: '¿Sube o baja?', min: 1, icono: 'oido', pasos: () => [{ t: 'oido', n: 8, saltos: [5, 3, 2, 2, 1] }] },
   { id: 'p-aire', nombre: 'Aire', texto: 'Respira y aguanta', min: 2, icono: 'aire', pasos: () => [{ t: 'respira', ciclo: [4, 4, 6], veces: 3 }, { t: 'aire', son: 's', meta: 15 }] },
   { id: 'p-rango', nombre: 'Mi rango', texto: 'Tu nota más grave y más aguda', min: 1, icono: 'cuerpo', pasos: () => [{ t: 'rango' }] },
+  // Entrenamiento con ejercicios propios: no contiene la letra ni la melodía de la canción
+  { id: 'p-sonrisa', nombre: 'Prepárate para «Die With A Smile»', texto: 'Balanceo, voz mixta y agudos sin gritar', min: 6, icono: 'cancion', pasos: () => {
+    const vals = (t, g, l, n, a, x = {}) => mel(t, g, l, n, { bpm: 140, estilo: 'vals', acordes: Repertorio.acordes(a), ...x });
+    return [
+      idea('Qué te pide esta canción', 'Es una balada lenta que se mece de tres en tres. Empieza casi hablada y va creciendo hasta notas altas y largas.', 'pio', ['Mece el cuerpo: un, dos, tres', 'Empieza suave y guárdate fuerza', 'Arriba, más espacio y menos peso']),
+      { t: 'respira', ciclo: [3, 1, 8], veces: 2 }, { t: 'sirena', meta: 9, como: 'Una «uuu» suave de lo grave a lo agudo y vuelta. Es tu puente entre pecho y cabeza.' },
+      vals('El balanceo', 'Apóyate en el primer golpe de cada tres.', 'na', [[4, 2], 5, [7, 2], 5, [4, 2], 2, [0, 3]], '0M/6 5M/3 0M/3'),
+      vals('Frase pegada', 'Casi como si hablaras, pero sin soltar la nota.', 'no', [4, 4, 5, 7, 5, 4, 2, 2, 4, [0, 3]], '0M/3 9m/3 7M/3 0M/3'),
+      vals('Subir sin gritar', 'Con «gui», ligero. El sonido va hacia delante, no hacia arriba.', 'gui', [0, 4, 7, [12, 3], 12, 9, 7, [4, 3]], '0M/6 5M/3 0M/3'),
+      vals('Nota alta que se queda', 'Aire repartido y mandíbula suelta hasta el final.', 'a', [7, 9, 11, [12, 6], [9, 3], [7, 3]], '7M/3 0M/6 5M/3 0M/3'),
+      { t: 'dinamica', seg: 8 },
+      idea('Ahora, la canción', 'Ve a Canciones y toca «Añadir canción». Sirve un karaoke en MIDI o tararearla mientras la escuchas con auriculares. Pío te la enseñará por partes.', 'pio')];
+  } },
 ];
