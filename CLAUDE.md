@@ -9,7 +9,7 @@ Web de la agencia Cardón Estudio (diseño web para negocios locales de Canarias
 - `plantillas/` — barberia, cafeteria, estetica, taller, fisio y tienda-cintas (tienda online con carrito de ejemplo).
 - `trino/` — Trino, app para aprender a cantar (27/12/2026). Proyecto propio, aparte de la agencia: no usa la marca Cardón ni está enlazada desde la portada. Instructor: Pío, un canario. Sin build ni dependencias.
   - `logica.js` (detector de tono, puntuación, consejos y rachas, sin pantalla), `lecciones.js` (temario y canciones), `dibujos.js` (Pío, boca, iconos), `sonido.js` (notas y micrófono), `app.js` (estado y pestañas), `clase.js` (ejercicios), `sw.js` (sin conexión).
-  - Notas en semitonos sobre la nota cómoda de cada persona. Canciones solo de dominio público. El progreso vive en `localStorage` (`trino.v1`): no cambiar claves ni ids de lección. El audio nunca sale del dispositivo.
+  - Notas en semitonos sobre la nota cómoda de cada persona. Las canciones incluidas son solo de dominio público; las demás las importa cada persona (`canciones.js`: MIDI/.kar, tarareo o audio de una voz) y viven en `localStorage` (`trino.canciones`), nunca en el repositorio. El progreso vive en `localStorage` (`trino.v1`): no cambiar claves ni ids de lección. El audio nunca sale del dispositivo.
   - Al cambiar archivos, subir el número de `COPIA` en `sw.js`.
 - HTML estático, sin dependencias ni build. Fuentes de Google Fonts. Las plantillas llevan estilos en línea y un poco de JavaScript al final (scroll suave y, en la tienda, el carrito). La web principal usa el CSS de `assets/` con variables de marca: mantenlo así.
 

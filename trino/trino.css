@@ -88,6 +88,9 @@ dialog::backdrop{background:rgb(0 0 0/.42)}dialog .boton{margin-top:10px}dialog 
 dialog .pio{width:130px;margin:0 auto 10px}
 @media(min-width:700px){dialog{margin:auto;border-radius:30px;padding-bottom:22px}}
 
+.campo-t{display:grid;gap:6px;margin-bottom:12px;font-size:15px;color:var(--suave)}.campo-t>*{width:100%;min-height:48px;border:0;border-radius:14px;background:var(--grupo);color:var(--tinta);padding:12px 14px;font-family:inherit;font-size:16px;line-height:1.4;resize:vertical}
+dialog{overscroll-behavior:contain}dialog .ajuste{padding-block:6px}
+
 /* Clase */
 #clase{position:fixed;inset:0;z-index:10;height:100dvh;background:var(--fondo);display:flex;flex-direction:column;padding-top:var(--arriba)}
 #clase>header{display:flex;align-items:center;gap:8px;padding:8px 20px 8px 10px;max-width:680px;width:100%;margin:auto;margin-block:0}

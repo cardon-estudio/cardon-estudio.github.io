@@ -80,10 +80,70 @@ const App = (() => {
 
   /* ---------- Práctica ---------- */
   function practicar() {
-    const col = ['sol', 'cielo', 'coral', 'hoja', 'uva', 'cielo', 'coral'];
+    const mias = Canciones.todas(), col = ['sol', 'cielo', 'coral', 'hoja', 'uva', 'cielo', 'coral'];
     return `<div class="pagina"><h1>Práctica</h1><p class="suave">Lo que te apetezca hoy. También cuenta para la racha.</p>
       <div class="fichas">${PRACTICAS.map((p, i) => `<button class="ficha ${col[i]}" data-practica="${p.id}">${icono(p.icono, 30)}<b>${p.nombre}</b><span>${p.texto}${p.min ? ` · ${p.min} min` : ''}</span></button>`).join('')}</div>
+      <h2>Tus canciones</h2>${mias.length ? `<ul class="lista" style="margin-bottom:12px">${mias.map(c => `<li><button class="fila" data-mia="${c.id}">${icono('cancion')}<span><b>${esc(c.nombre)}</b><small>${estado.hechas[c.id] ? 'Mejor marca: ' + estado.hechas[c.id] + ' de 3 estrellas' : 'Sin cantar todavía'}</small></span>${icono('flecha', 20)}</button></li>`).join('')}</ul>` : '<p class="suave" style="margin-bottom:12px">Añade la que quieras y Pío te la enseña por partes, en tu altura.</p>'}
+      <button class="boton" data-anadir>Añadir canción</button>
       <h2>Canciones</h2><ul class="lista">${REPERTORIO.map(c => `<li><button class="fila" data-practica="${c.id}">${icono('cancion')}<span><b>${c.nombre}</b><small>${estado.hechas[c.id] ? 'Mejor marca: ' + estado.hechas[c.id] + ' de 3 estrellas' : 'Sin cantar todavía'}</small></span>${icono('flecha', 20)}</button></li>`).join('')}</ul></div>`;
+  }
+
+  /* ---------- Canciones propias ---------- */
+  const esc = t => String(t).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+  const plural = (n, a) => `${n} ${a}${n === 1 ? '' : 's'}`;
+  function fichaMia(id) {
+    const c = Canciones.todas().find(x => x.id === id); if (!c) return;
+    const n = Canciones.partes(c.notas).length, ini = Array.from({ length: n }, (_, i) => `<option value="${i}">Parte ${i + 1}</option>`).join('');
+    let desde = 0, vel = 1;
+    hoja(`<h2 id="hoja-t">${esc(c.nombre)}</h2><p>${plural(n, 'parte')}. Puedes dejarla a medias y seguir otro día por donde ibas.</p>
+      <ul class="lista"><li class="ajuste"><label for="c-desde">Empezar en</label><select id="c-desde">${ini}</select></li><li class="ajuste"><label for="c-hasta">Cantar</label><select id="c-hasta"><option value="1">Solo esa parte</option><option value="3">Tres partes</option><option value="999">Hasta el final</option></select></li><li class="ajuste"><label for="c-vel">Velocidad</label><select id="c-vel"><option value="1">Normal</option><option value=".8">Despacio</option><option value=".6">Muy despacio</option></select></li></ul>
+      <button class="boton" data-a="ya">Cantar</button><button class="boton texto" data-a="fuera">Borrar canción</button>`, {
+      ya: () => { desde = +$('#c-desde').value; vel = +$('#c-vel').value; Clase.abrir({ id: c.id, nombre: esc(c.nombre), pasos: Canciones.pasos(c, desde, vel).slice(0, +$('#c-hasta').value) }); },
+      fuera: () => hoja(`<h2 id="hoja-t">¿Borrar «${esc(c.nombre)}»?</h2><p>Tendrás que volver a añadirla si la quieres.</p><button class="boton peligro" data-a="si">Borrar</button><button class="boton" data-a="x">Cancelar</button>`, { si: () => { Canciones.borrar(id); delete estado.hechas[id]; guardar(); pintar(true); } }),
+    });
+  }
+  function anadir(fallo) {
+    hoja(`<h2 id="hoja-t">Añadir canción</h2><p id="n-dice" role="status">${fallo ? esc(fallo) + '.' : 'Lo mejor es un archivo de karaoke o MIDI (.kar o .mid): trae las notas y a veces la letra. También vale un audio con una sola voz.'}</p>
+      <input type="file" id="n-archivo" hidden><button class="boton" id="n-abrir">Elegir archivo</button><button class="boton gris" id="n-tararear">${icono('micro')}Tararearla</button><button class="boton texto" data-a="x">Cancelar</button>`);
+    const d = $('#hoja'), vivo = $('#n-dice'), sigue = () => d.open && vivo.isConnected;
+    $('#n-abrir').onclick = () => { Sonido.listo(); $('#n-archivo').click(); };
+    $('#n-archivo').onchange = async e => {
+      const f = e.target.files[0]; if (!f) return; const nombre = f.name.replace(/\.[^.]+$/, '').replace(/_/g, ' ');
+      $('#n-abrir').disabled = $('#n-tararear').disabled = true;
+      try {
+        if (f.size > 60e6) throw new Error('El archivo pesa demasiado');
+        const b = await f.arrayBuffer(), midi = new TextDecoder().decode(b.slice(0, 4)) === 'MThd'; let r;
+        if (midi) r = Canciones.leerMidi(b);
+        else { const n = await Canciones.deAudio(b, p => { if (sigue()) vivo.textContent = `Escuchando la melodía… ${Math.round(p * 100)} %`; }); r = { pistas: [{ nombre: 'Voz', notas: n }] }; }
+        if (sigue()) repasar(nombre, r);
+      } catch (x) { if (sigue()) anadir(x.name === 'EncodingError' ? 'No puedo abrir ese archivo. Prueba con .mid, .kar, .mp3 o .wav' : x.message); }
+    };
+    $('#n-tararear').onclick = async () => {
+      if (await Sonido.abrirMicro() !== 'ok') { if (sigue()) vivo.textContent = 'No puedo usar el micrófono aquí. Elige un archivo o abre Trino en Safari o Chrome.'; return; }
+      if (!sigue()) return Sonido.cerrarMicro();
+      hoja(`<h2 id="hoja-t">Te escucho</h2><p>Canta o tararea la melodía con «ta, ta, ta». Una sola voz, sin música de fondo.</p><p class="grande" style="text-align:center" id="t-nota">–</p><button class="boton" id="t-fin">Ya está</button>`);
+      const M = []; Sonido.escuchar(m => { M.push(m); if (m.midi != null) $('#t-nota').textContent = L.nombre(m.midi); });
+      d.addEventListener('close', () => Sonido.cerrarMicro(), { once: true });
+      $('#t-fin').onclick = () => { Sonido.cerrarMicro(); const n = Canciones.aNotas(M); n.length < 4 ? anadir('He oído muy pocas notas. Prueba más cerca del micro') : repasar('', { pistas: [{ nombre: 'Voz', notas: n }] }); };
+    };
+  }
+  function repasar(nombre, r) {
+    hoja(`<h2 id="hoja-t">Repásala</h2><p id="r-info"></p>
+      <label class="campo-t">Nombre<input id="r-nombre" type="text" maxlength="60" autocomplete="off"></label>
+      ${r.pistas.length > 1 ? '<label class="campo-t">Pista que se canta<select id="r-pista"></select></label>' : ''}
+      <label class="campo-t">${r.letra ? 'Letra (ya viene en el archivo; escribe solo para cambiarla)' : 'Letra (si quieres, pégala aquí)'}<textarea id="r-letra" rows="4"></textarea></label>
+      <button class="boton gris" id="r-oir">${icono('altavoz')}Escuchar el principio</button><button class="boton" id="r-guardar">Guardar canción</button><button class="boton texto" data-a="x">Cancelar</button>`);
+    const d = $('#hoja'), P = $('#r-pista'), pista = () => r.pistas[P ? +P.value : 0]; $('#r-nombre').value = nombre;
+    if (P) r.pistas.forEach((x, i) => P.append(new Option(`${i + 1}. ${x.nombre} (${x.notas.length} notas)`, i)));
+    const info = () => { const n = pista().notas.length, s = Canciones.silabas($('#r-letra').value).length; $('#r-info').textContent = `${plural(n, 'nota')} en ${plural(Canciones.partes(pista().notas).length, 'parte')}.` + (s ? ` La letra tiene ${plural(s, 'sílaba')}: van una por nota.` : P ? ' Escúchala; si no es la melodía, cambia de pista.' : ''); };
+    info(); $('#r-letra').oninput = info; if (P) P.onchange = () => { Sonido.callar(); info(); };
+    $('#r-oir').onclick = () => { Sonido.callar(); const n = pista().notas; for (const x of n) if (x.i - n[0].i < 12) Sonido.nota(x.m, x.i - n[0].i, x.f - x.i); };
+    d.addEventListener('close', () => Sonido.callar(), { once: true });
+    $('#r-guardar').onclick = () => {
+      const ok = Canciones.guardar({ id: 'c-mia-' + Date.now(), nombre: $('#r-nombre').value.trim() || 'Mi canción', notas: Canciones.ponerLetra(pista().notas, $('#r-letra').value) });
+      if (!ok) { $('#r-info').textContent = 'Este navegador no me deja guardar. Comprueba que no estés en modo privado.'; return; }
+      d.close(); pintar(true);
+    };
   }
 
   /* ---------- Progreso ---------- */
@@ -161,10 +221,12 @@ const App = (() => {
       else if (d.empezar) empezar(+d.empezar);
       else if (d.leccion) fichaLeccion(+d.leccion);
       else if (d.practica) { const p = [...PRACTICAS, ...REPERTORIO].find(x => x.id === d.practica); Clase.abrir({ id: p.id, nombre: p.nombre, pasos: p.pasos() }); }
+      else if (d.mia) fichaMia(d.mia);
+      else if ('anadir' in d) anadir();
       else if (d.mes) { mesVisto = Math.min(0, mesVisto + +d.mes); pintar(true); }
       else if (d.ropa) vestir(d.ropa);
       else if ('recordar' in d) recordar();
-      else if ('borrar' in d) hoja(`${pio('triste')}<h2 id="hoja-t">¿Empezar de cero?</h2><p>Se borran la racha, las clases y las semillas de este navegador. No se puede deshacer.</p><button class="boton peligro" data-a="si">Borrar todo</button><button class="boton" data-a="x">Cancelar</button>`,
+      else if ('borrar' in d) hoja(`${pio('triste')}<h2 id="hoja-t">¿Empezar de cero?</h2><p>Se borran la racha, las clases y las semillas de este navegador. Tus canciones se quedan. No se puede deshacer.</p><button class="boton peligro" data-a="si">Borrar todo</button><button class="boton" data-a="x">Cancelar</button>`,
         { si: () => { for (const k in estado) delete estado[k]; Object.assign(estado, base()); guardar(); vista = 'aprender'; pintar(); Clase.bienvenida(); } });
     });
     document.addEventListener('change', e => {

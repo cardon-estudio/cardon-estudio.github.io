@@ -214,7 +214,7 @@ const Clase = (() => {
 
     melodia(p, e) {
       const b = 60 / p.bpm, mic = Sonido.hayMicro; let t0 = 0; const cuenta = 3 * b;
-      const N = p.notas.map(n => { const o = { ini: t0, dur: n.d * b, midi: raiz() + n.s + (p.sube || 0), l: n.l }; t0 += o.dur; return o; });
+      const N = p.notas.map(n => { const o = { ini: n.i != null ? n.i * b : t0, dur: n.d * b, midi: raiz() + n.s + (p.sube || 0), l: n.l }; t0 = o.ini + o.dur; return o; });
       const total = t0, min = Math.min(...N.map(n => n.midi)) - 3, max = Math.max(...N.map(n => n.midi)) + 3;
       e.innerHTML = `<h2>${p.titulo}</h2><p>${p.guia}</p><div class="campo"></div><p class="pista" aria-live="polite">Primero escucha a Pío</p>`;
       let fase = 'quieto', ini = 0, M = [], oido = false; const pista = $('.pista', e);
