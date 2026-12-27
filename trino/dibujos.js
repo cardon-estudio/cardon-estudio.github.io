@@ -83,7 +83,7 @@ ${l > 4 ? `<path d="M${100 - 26} ${y + 6}h52v${l + h * .4}a26 24 0 0 1-52 0z" fi
     boca: '<path d="M3 12c3-4 6-5 9-3.500C15 7 18 8 21 12c-3 4.500-6 6-9 6s-6-1.500-9-6zM3 12c6 1.500 12 1.500 18 0"/>', aire: '<path d="M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7"/>',
     nota: '<circle cx="8" cy="17.500" r="3" fill="currentColor"/><path d="M11 17.500V4l7 3"/>', cancion: '<circle cx="6.500" cy="18" r="2.500" fill="currentColor"/><circle cx="16.500" cy="16" r="2.500" fill="currentColor"/><path d="M9 18V6l10-2v12"/>',
     oido: '<path d="M7 10a5 5 0 1 1 10 0c0 4-4 4-4 7.500a3 3 0 0 1-5.500 1.500M10 10a2 2 0 1 1 4 0c0 1.500-2 2-2 3.500"/>', cuerpo: '<circle cx="12" cy="5.500" r="2.500" fill="currentColor"/><path d="M5 10h14M12 10v5m0 0-3 6m3-6 3 6"/>',
-    sube: '<path d="M12 20V5m-6 6 6-6 6 6"/>', baja: '<path d="M12 4v15m-6-6 6 6 6-6"/>', flecha: '<path d="M9 5l7 7-7 7"/>',
+    sube: '<path d="M12 20V5m-6 6 6-6 6 6"/>', baja: '<path d="M12 4v15m-6-6 6 6 6-6"/>', mas: '<path d="M12 5v14M5 12h14"/>', flecha: '<path d="M9 5l7 7-7 7"/>',
   };
   const icono = (k, t = 24) => `<svg class="ic" width="${t}" height="${t}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
   return { pio, animarBoca, bocaFija, vocales, postura, diafragma, icono, ROPA };

@@ -9,7 +9,8 @@ const Canciones = (() => {
   function silabas(texto) {
     return texto.split(/\s+/).flatMap(p => { const w = p.replace(/[^\p{L}\p{N}'’]/gu, ''); if (!w) return []; const s = w.match(SIL); return s && s.join('') === w ? s : [w]; });
   }
-  const ponerLetra = (notas, texto) => { const s = silabas(texto); return s.length ? notas.map((n, i) => ({ ...n, l: s[i] || '–' })) : notas; };
+  const unidas = t => t.split(/\s+/).flatMap(p => silabas(p).map((x, i, a) => i < a.length - 1 ? x + '-' : x));
+  const ponerLetra = (notas, texto) => { const s = unidas(texto); return s.length ? notas.map((n, i) => ({ ...n, l: s[i] || '–' })) : notas; };
 
   /* ---------- MIDI y .kar ---------- */
   function leerMidi(datos) {
@@ -48,7 +49,8 @@ const Canciones = (() => {
     tempos.sort((a, c) => a[0] - c[0]);
     const seg = t => { let s = 0; for (let i = 0; i < tempos.length && tempos[i][0] < t; i++) s += (Math.min(t, i + 1 < tempos.length ? tempos[i + 1][0] : t) - tempos[i][0]) * tempos[i][1] / div / 1e6; return s; };
     // Los .kar guardan la letra como texto; «/» y «\» marcan línea nueva y «@» datos
-    const kar = (letras.length > 5 ? letras : textos.length > 15 ? textos : []).filter(x => !/^@/.test(x[1]) && x[1].trim()).map(([t, s]) => ({ i: seg(t), l: s.replace(/[\\/\r\n]/g, '').trim(), salto: /^[\\/\r\n]/.test(s) })).filter(x => x.l);
+    const kar = (letras.length > 5 ? letras : textos.length > 15 ? textos : []).filter(x => !/^@/.test(x[1]) && x[1].trim()).map(([t, s]) => ({ i: seg(t), l: s.replace(/[\\/\r\n]/g, '').trim(), salto: /^[\\/\r\n]/.test(s), a: /^\s/.test(s), z: /\s$/.test(s) })).filter(x => x.l);
+    if (kar.some(x => x.a || x.z)) kar.forEach((x, i) => { const y = kar[i + 1]; if (y && !x.z && !y.a && !y.salto && !/[.,;!?-]$/.test(x.l)) x.l += '-'; });
     const lista = [...pistas.values()].filter(x => x.notas.length > 4).map(P => {
       const notas = unaVoz(P.notas.map(n => ({ i: seg(n.t), f: seg(n.f), m: n.m })));
       const casan = kar.length ? kar.filter(k => notas.some(n => Math.abs(n.i - k.i) < .09)).length / kar.length - Math.max(0, notas.length / kar.length - 1.4) * .3 : 0;

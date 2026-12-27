@@ -1,16 +1,17 @@
 /* Trino · sonido: notas de ejemplo, piar de Pío y micrófono */
 const Sonido = (() => {
-  let ctx, salida, flujo, fuente, analizador, buf, lazo = 0, ruido = 0.01, hist = [], pidiendo = 0;
+  let ctx, tope, salida, flujo, fuente, analizador, buf, lazo = 0, ruido = 0.01, hist = [], pidiendo = 0;
 
   function listo() {
     if (!ctx) {
       ctx = new (window.AudioContext || window.webkitAudioContext)();
+      tope = ctx.createDynamicsCompressor(); tope.threshold.value = -10; tope.ratio.value = 12; tope.connect(ctx.destination);
       nuevaSalida();
     }
     if (ctx.state !== 'running') ctx.resume().catch(() => {});
     return ctx;
   }
-  function nuevaSalida() { salida = ctx.createGain(); salida.gain.value = 0.9; salida.connect(ctx.destination); }
+  function nuevaSalida() { salida = ctx.createGain(); salida.gain.value = 0.9; salida.connect(tope); }
   // Corta de golpe todo lo que hubiera programado
   function callar() { if (ctx) { salida.disconnect(); nuevaSalida(); } }
 
@@ -48,6 +49,64 @@ const Sonido = (() => {
       g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.09, t + 0.015); g.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
       o.connect(g).connect(salida); o.start(t); o.stop(t + 0.1);
     }
+  }
+
+  /* ---------- Banda: batería, bajo y acordes ---------- */
+  let soplo;
+  function golpe(que, cuando, vol = 1) {
+    const t = ctx.currentTime + .03 + cuando, g = ctx.createGain(); g.connect(salida);
+    if (que === 'bombo') {
+      const o = ctx.createOscillator(); o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(48, t + .11);
+      g.gain.setValueAtTime(.55 * vol, t); g.gain.exponentialRampToValueAtTime(.001, t + .26); o.connect(g); o.start(t); o.stop(t + .28); return;
+    }
+    if (!soplo) { soplo = ctx.createBuffer(1, ctx.sampleRate * .4, ctx.sampleRate); const d = soplo.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+    const b = ctx.createBufferSource(), f = ctx.createBiquadFilter(), hat = que === 'plato', dur = hat ? .05 : .16; b.buffer = soplo;
+    f.type = hat ? 'highpass' : 'bandpass'; f.frequency.value = hat ? 7500 : 1900; f.Q.value = .7;
+    g.gain.setValueAtTime((hat ? .09 : .32) * vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur); b.connect(f).connect(g); b.start(t); b.stop(t + dur + .02);
+  }
+  function tecla(midi, cuando, dur, tipo, vol, corte) {
+    const t = ctx.currentTime + .03 + cuando, o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    o.type = tipo; o.frequency.value = Logica.aHz(midi); f.type = 'lowpass'; f.frequency.setValueAtTime(corte, t); f.frequency.exponentialRampToValueAtTime(corte * .5, t + dur);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .012); g.gain.setTargetAtTime(vol * .5, t + .02, .15); g.gain.setTargetAtTime(0, t + dur * .9, .04);
+    o.connect(f).connect(g).connect(salida); o.start(t); o.stop(t + dur + .25);
+  }
+  const RITMOS = { // bombo, caja, plato (en pulsos), bajo, acorde
+    synth: [4, [0, 1, 2, 3], [1, 3], [.5, 1.5, 2.5, 3.5], [0, .5, 1, 1.5, 2, 2.5, 3, 3.5], 'arpegio'],
+    dembow: [4, [0, 1, 2, 3], [.75, 1.5, 2.75, 3.5], [.5, 1.5, 2.5, 3.5], [0, 1.5, 2, 3.5], 'golpes'],
+    rock: [4, [0, 2, 2.5], [1, 3], [0, .5, 1, 1.5, 2, 2.5, 3, 3.5], [0, .5, 1, 1.5, 2, 2.5, 3, 3.5], 'rock'],
+    balada: [4, [0, 2.5], [2], [1, 3], [0, 2], 'arpegio'], vals: [3, [0], [], [1, 2], [0], 'vals'],
+  };
+  // Lista de sonidos de la banda: [segundo, función]. entera=false deja solo el ritmo, que no confunde al micrófono
+  function banda(acordes, estilo, tonica, pulso, entera) {
+    const [compas, bombo, caja, plato, bajo, modo] = RITMOS[estilo], E = [], pon = (p, f) => E.push([p * pulso, f]);
+    const total = acordes.reduce((a, x) => a + x.d, 0), ini = estilo === 'vals' ? acordes[0].d % 3 : 0;
+    for (let c = ini; c < total; c += compas) {
+      for (const x of plato) if (c + x < total) pon(c + x, q => golpe('plato', q, entera ? 1 : 1.3));
+      for (const x of caja) if (c + x < total) pon(c + x, q => golpe('caja', q, estilo === 'balada' ? .5 : entera ? 1 : .5));
+      if (entera) for (const x of bombo) if (c + x < total) pon(c + x, q => golpe('bombo', q, estilo === 'balada' || estilo === 'vals' ? .5 : 1));
+    }
+    if (entera) {
+      let p = 0;
+      for (const a of acordes) {
+        const r = tonica + a.r, B = 36 + ((r % 12) + 12 - 0) % 12, K = 55 + ((r - 55) % 12 + 12) % 12, tr = [K, K + (a.menor ? 3 : 4), K + 7], v = (n, at, d, t, vol, co) => pon(p + at, q => tecla(n, q, d * pulso, t, vol, co));
+        for (let c = 0; c < a.d; c += compas) {
+          for (const x of bajo) if (c + x < a.d) v(B, c + x, bajo.length > 4 ? .45 : 1.2, estilo === 'synth' || estilo === 'rock' ? 'sawtooth' : 'triangle', bajo.length > 4 ? .13 : .3, 480);
+          const len = Math.min(compas, a.d - c);
+          if (modo === 'arpegio') { for (let x = 0; x < len; x += .5) v([...tr, K + 12][(x * 2) % 4], c + x, .7, 'triangle', .1, 2600); for (const n of tr) v(n, c, len, 'sawtooth', .022, 900); }
+          if (modo === 'golpes') for (const x of [.5, 1.5, 2.5, 3.5]) if (x < len) for (const n of tr) v(n + 12, c + x, .3, 'triangle', .06, 2400);
+          if (modo === 'rock') for (let x = 0; x < len; x += .5) for (const n of [K - 12, K - 5, K]) v(n, c + x, .45, 'sawtooth', x % 2 ? .035 : .055, 1700);
+          if (modo === 'vals') for (let x = 0; x < len; x += .5) v([...tr, K + 12, tr[2], tr[1]][(x * 2) % 6], c + x, .9, 'triangle', .11, 2200);
+        }
+        p += a.d;
+      }
+    }
+    return E;
+  }
+  // Va programando los sonidos poco a poco para no ahogar a los móviles modestos
+  function tocar(E, inicio) {
+    E = [...E].sort((a, b) => a[0] - b[0]); let i = 0;
+    const va = () => { const t = ctx.currentTime - inicio; while (i < E.length && E[i][0] < t + 1.2) { const q = E[i][0] - t - .03; if (q > -.1) E[i][1](q); i++; } if (i >= E.length) clearInterval(id); };
+    const id = setInterval(va, 250); va(); return () => clearInterval(id);
   }
 
   /* ---------- Micrófono ---------- */
@@ -113,6 +172,6 @@ const Sonido = (() => {
       });
     } catch (e) { return null; }
   }
-  return { listo, callar, nota, clic, piar, abrirMicro, cerrarMicro, escuchar, parar, grabar,
+  return { listo, callar, nota, banda, tocar, clic, piar, abrirMicro, cerrarMicro, escuchar, parar, grabar,
     get hayMicro() { return !!(flujo && flujo.active); }, get ahora() { return listo().currentTime; } };
 })();

@@ -64,7 +64,7 @@ const Clase = (() => {
     limpiar();
     const p = actual.pasos[actual.i];
     if (!p) return final();
-    const e = marco(actual.i / actual.pasos.length);
+    C.classList.remove('escenario'); const e = marco(actual.i / actual.pasos.length);
     PASOS[p.t](p, e);
     e.focus({ preventScroll: true });
   }
@@ -213,59 +213,75 @@ const Clase = (() => {
     },
 
     melodia(p, e) {
-      const b = 60 / p.bpm, mic = Sonido.hayMicro; let t0 = 0; const cuenta = 3 * b;
-      const N = p.notas.map(n => { const o = { ini: n.i != null ? n.i * b : t0, dur: n.d * b, midi: raiz() + n.s + (p.sube || 0), l: n.l }; t0 = o.ini + o.dur; return o; });
-      const total = t0, min = Math.min(...N.map(n => n.midi)) - 3, max = Math.max(...N.map(n => n.midi)) + 3;
-      e.innerHTML = `<h2>${p.titulo}</h2><p>${p.guia}</p><div class="campo"></div><p class="pista" aria-live="polite">Primero escucha a Pío</p>`;
-      let fase = 'quieto', ini = 0, M = [], oido = false; const pista = $('.pista', e);
-      const ahora = () => fase === 'quieto' ? -.4 : Sonido.ahora - ini;
+      const b = 60 / p.bpm, mic = Sonido.hayMicro, T = p.tema; let t0 = 0; const cuenta = (p.estilo === 'vals' ? 3 : T ? 4 : 3) * b, golpes = Math.round(cuenta / b);
+      const N = p.notas.map(n => { const o = { ini: n.i != null ? n.i * b : t0, dur: n.d * b, midi: raiz() + n.s + (p.sube || 0), l: n.l.replace(/-$/, ''), une: /-$/.test(n.l), ok: 0, n: 0 }; t0 = o.ini + o.dur; return o; });
+      const total = p.acordes ? Math.max(t0, p.acordes.reduce((s, x) => s + x.d, 0) * b) : t0, min = Math.min(...N.map(n => n.midi)) - 3, max = Math.max(...N.map(n => n.midi)) + 3;
+      // Letra en líneas: corta en silencios o cuando la línea ya es larga
+      const lineas = []; if (T && N.some(n => n.une)) N.forEach((n, i) => { const u = N[i - 1], g = lineas[lineas.length - 1]; if (!u || !u.une && (n.ini - u.ini - u.dur > .8 * b || g.length >= 6 && u.dur >= .95 * b || g.length > 11)) lineas.push([]); lineas[lineas.length - 1].push(n); });
+      if (T) { C.classList.add('escenario'); C.style.setProperty('--f', T.fondo); C.style.setProperty('--a', T.acento); }
+      e.innerHTML = `<h2>${p.titulo}</h2>${p.guia ? `<p>${p.guia}</p>` : ''}<div class="campo"></div>${lineas.length ? '<div class="letra" aria-hidden="true"><p></p><p></p></div>' : ''}<p class="pista" aria-live="polite">${T ? 'Escúchala o lánzate' : 'Primero escucha a Pío'}</p>`;
+      let fase = 'quieto', ini = 0, M = [], vista = -1, seguidas = 0, juzgada = 0, dejar = null; const pista = $('.pista', e);
+      const ahora = () => fase === 'quieto' ? (T ? 0 : -.4) : Sonido.ahora - ini;
+      const pintaLetra = t => {
+        let k = lineas.findIndex(l => t < l[l.length - 1].ini + l[l.length - 1].dur + .15); if (k < 0) k = lineas.length - 1;
+        const [A, B] = $('.letra', e).children;
+        if (k !== vista) { vista = k; [A, B].forEach((el, q) => { el.textContent = ''; for (const n of lineas[k + q] || []) { const s = document.createElement('span'); s.textContent = n.l; el.append(s, n.une ? '' : ' '); } }); }
+        lineas[k].forEach((n, i) => { const c = fase !== 'quieto' && t >= n.ini ? (t < n.ini + n.dur ? 'ya' : 'fue') : ''; if (A.children[i].className !== c) A.children[i].className = c; });
+      };
       lienzo($('.campo', e), (g, w, h, K) => {
-        const t = ahora(), px = Math.max(64, Math.min(130, w / 5)) / Math.max(.45, b) , X0 = w * .26, x = s => X0 + (s - t) * px, y = m => 26 + (max - m) / (max - min) * (h - 70);
-        g.fillStyle = K.tinta; g.globalAlpha = .18; g.fillRect(X0 - 1, 0, 2, h); g.globalAlpha = 1;
-        g.font = '650 17px -apple-system,system-ui,sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle';
+        const t = ahora(), px = Math.max(64, Math.min(130, w / 5)) / Math.max(.45, b), X0 = w * .26, x = s => X0 + (s - t) * px, y = m => 26 + (max - m) / (max - min) * (h - (T ? 52 : 70));
+        const tinta = T ? '#fff' : K.tinta;
+        g.fillStyle = tinta; g.globalAlpha = .18; g.fillRect(X0 - 1, 0, 2, h);
+        if (T) { g.globalAlpha = .07; for (let m = Math.ceil(min); m <= max; m += 2) g.fillRect(0, y(m), w, 1); }
+        g.globalAlpha = 1; g.font = '650 17px -apple-system,system-ui,sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle';
         for (const n of N) {
-          const a = x(n.ini), an = n.dur * px - 5; if (a > w || a + an < 0) continue;
-          const toca = t >= n.ini && t < n.ini + n.dur, alto = 22;
-          g.fillStyle = toca ? K.sol : K.barra; g.beginPath(); g.roundRect(a, y(n.midi) - alto / 2, an, alto, 11); g.fill();
-          g.fillStyle = K.tinta; g.fillText(n.l, a + 4, y(n.midi) + 27);
+          const a = x(n.ini), an = Math.max(12, n.dur * px - 5), al = T ? 26 : 22; if (a > w || a + an < 0) continue;
+          const toca = fase !== 'quieto' && t >= n.ini && t < n.ini + n.dur, bien = fase === 'canta' && n.n > 2 && n.ok / n.n >= .5;
+          g.beginPath(); g.roundRect(a, y(n.midi) - al / 2, an, al, al / 2);
+          if (T) { g.globalAlpha = bien || toca ? 1 : .34; g.fillStyle = bien ? T.acento : '#fff'; } else g.fillStyle = bien || toca ? K.sol : K.barra;
+          g.fill(); g.globalAlpha = 1;
+          if (!lineas.length) { g.fillStyle = tinta; g.fillText(n.l, a + 4, y(n.midi) + 27); }
         }
         if (fase === 'canta') {
           let ult = null; const pts = [];
-          for (const m of M) {
-            const n = N.find(q => m.t < q.ini + q.dur) || N[N.length - 1];
-            if (m.midi == null) { pts.push(null); continue; }
-            const yy = y(lim(n.midi + L.distancia(m.midi, n.midi), min, max)), xx = x(m.t); if (xx > -20) pts.push([xx, yy]); ult = [xx, yy, m.t];
+          for (let i = Math.max(0, M.length - 90); i < M.length; i++) {
+            const m = M[i]; if (m.midi == null) { pts.push(null); continue; }
+            const n = N.find(q => m.t < q.ini + q.dur) || N[N.length - 1], yy = y(lim(n.midi + L.distancia(m.midi, n.midi), min, max)); pts.push([x(m.t), yy]); ult = [yy, m.t];
           }
-          trazo(g, pts, K.bien, 5);
-          if (ult && t - ult[2] < .3) cabeza(g, X0, ult[1]);
+          trazo(g, pts, T ? '#fff' : K.bien, 5); if (ult && t - ult[1] < .3) cabeza(g, X0, ult[0]);
         } else if (fase === 'ejemplo') { const n = N.find(q => t < q.ini + q.dur) || N[N.length - 1]; cabeza(g, X0, y(n.midi)); }
+        if (lineas.length) pintaLetra(t);
       });
-      const programa = vol => N.forEach(n => Sonido.nota(n.midi, n.ini - ahora() - .03, n.dur * .96, vol));
+      const musica = (vol, entera) => { const E = vol ? N.map(n => [n.ini, q => Sonido.nota(n.midi, q, n.dur * .96, vol)]) : []; if (p.acordes) E.push(...Sonido.banda(p.acordes, p.estilo, raiz() + (p.sube || 0), b, entera)); if (dejar) dejar(); dejar = Sonido.tocar(E, ini); };
       const botones = () => pie([icono('altavoz') + 'Escuchar', ejemplo, 'gris'], [mic ? icono('micro') + 'Cantar' : 'Cantar', canta]);
+      function limpiarSonidos() { clearTimeout(temporizador); if (dejar) { dejar(); dejar = null; } Sonido.callar(); Sonido.parar(); }
       function ejemplo() {
-        limpiarSonidos(); Sonido.listo(); fase = 'ejemplo'; ini = Sonido.ahora + .5; programa(.28); pista.textContent = 'Escucha y tararea por dentro';
-        pie(['Cantar ya', canta]); temporizador = setTimeout(() => { fase = 'quieto'; oido = true; pista.textContent = 'Ahora tú'; botones(); }, (total + .8) * 1000);
+        limpiarSonidos(); Sonido.listo(); fase = 'ejemplo'; vista = -1; ini = Sonido.ahora + .5; musica(.28, true); pista.textContent = 'Escucha y tararea por dentro';
+        pie(['Cantar ya', canta]); temporizador = setTimeout(() => { limpiarSonidos(); fase = 'quieto'; vista = -1; pista.textContent = 'Ahora tú'; botones(); }, (total + .8) * 1000);
       }
-      function limpiarSonidos() { clearTimeout(temporizador); Sonido.callar(); Sonido.parar(); }
-      let para = null; alSalir(() => { if (para) para(); });
+      let para = null; alSalir(() => { if (para) para(); if (dejar) dejar(); });
       function canta() {
-        limpiarSonidos(); Sonido.listo(); fase = 'canta'; M = []; ini = Sonido.ahora + cuenta + .1;
-        for (let k = 0; k < 3; k++) Sonido.clic(.07 + k * b, k === 0); Sonido.nota(N[0].midi, .07, b * 2, .2);
-        if (App.estado.cascos) programa(.12);
-        pista.textContent = 'Prepárate: tres golpes y entras'; pie(['Parar', () => { limpiarSonidos(); if (para) { para(); para = null; } fase = 'quieto'; pista.textContent = 'Cuando quieras'; botones(); }, 'gris']);
-        const dice = setTimeout(() => { pista.textContent = '¡Canta!'; }, cuenta * 1000); alSalir(() => clearTimeout(dice));
+        limpiarSonidos(); Sonido.listo(); fase = 'canta'; vista = -1; M = []; seguidas = juzgada = 0; for (const n of N) n.ok = n.n = 0; ini = Sonido.ahora + cuenta + .1;
+        for (let k = 0; k < golpes; k++) { Sonido.clic(.07 + k * b, k === 0); luego(() => { if (fase === 'canta') pista.textContent = String(golpes - k); }, .1 + k * b); } Sonido.nota(N[0].midi, .07, b * 2, .2);
+        const guia = App.estado.cascos || !mic; musica(guia ? .1 : 0, guia);
+        pie(['Parar', () => { limpiarSonidos(); if (para) { para(); para = null; } fase = 'quieto'; vista = -1; pista.textContent = 'Cuando quieras'; botones(); }, 'gris']);
+        const dice = setTimeout(() => { if (fase === 'canta') pista.textContent = '¡Canta!'; }, cuenta * 1000 + 80); alSalir(() => clearTimeout(dice));
         if (mic) {
           para = Sonido.grabar();
-          Sonido.escuchar(m => { const t = m.t - ini; if (t > -.05) M.push({ t, midi: m.midi }); });
+          Sonido.escuchar(m => {
+            const t = m.t - ini; if (t < -.05) return; M.push({ t, midi: m.midi });
+            const q = t - .12, n = N.find(z => q >= z.ini && q < z.ini + z.dur); if (n) { n.n++; if (m.midi != null && Math.abs(L.distancia(m.midi, n.midi)) <= L.MARGEN) n.ok++; }
+            while (juzgada < N.length && q > N[juzgada].ini + N[juzgada].dur) { const z = N[juzgada++]; seguidas = z.n && z.ok / z.n >= .45 ? seguidas + 1 : 0; if (seguidas >= 4) pista.textContent = `${seguidas} notas seguidas`; else if (!seguidas) pista.textContent = '¡Canta!'; }
+          });
         }
         temporizador = setTimeout(async () => {
-          if (!mic) { limpiar(); return autonota(); }
+          if (!mic) { limpiar(); C.classList.remove('escenario'); return autonota(); }
           Sonido.parar(); const mia = actual, i = mia.i, fin = para; para = null; const audio = fin ? await fin() : null;
           if (actual !== mia || mia.i !== i || !abierta) return;
           const r = L.puntuarMelodia(N, M); correccion(r.puntos, L.consejoMelodia(r), { repetir: true, audio, nota: true });
         }, (cuenta + total + .55) * 1000);
       }
-      pie([icono('altavoz') + 'Escuchar a Pío', ejemplo]);
+      if (T) botones(); else pie([icono('altavoz') + 'Escuchar a Pío', ejemplo]);
     },
 
     sirena(p, e) {
@@ -394,9 +410,9 @@ const Clase = (() => {
     const min = Math.max(.5, Math.min(30, (Date.now() - actual.ini) / 60000)), gana = actual.leccion ? 10 + est * 5 : 5 + est * 2;
     const cancion = actual.id.startsWith('c-');
     if (actual.leccion || cancion) S.hechas[actual.id] = Math.max(S.hechas[actual.id] || 0, est);
-    S.semillas += gana; const nuevo = L.sumarDia(S, min); guardar(); actual.fin = true; Sonido.cerrarMicro();
+    S.semillas += gana; const nuevo = L.sumarDia(S, min); guardar(); actual.fin = true; Sonido.cerrarMicro(); C.classList.remove('escenario');
     const e = marco(1); $('#cerrar').hidden = true;
-    e.innerHTML = `<div class="medio"><div class="estrellas" role="img" aria-label="${est} de 3 estrellas">${App.estrellitas(est, 58)}</div>${pio('fiesta')}<h2>${actual.leccion ? 'Clase terminada' : 'Práctica terminada'}</h2>
+    e.innerHTML = `<div class="medio"><div class="estrellas" role="img" aria-label="${est} de 3 estrellas">${App.estrellitas(est, 58)}</div>${pio('fiesta')}<h2>${actual.leccion ? 'Clase terminada' : cancion ? 'Canción terminada' : 'Práctica terminada'}</h2>
       <p class="suave">${est === 3 ? '«' + actual.nombre + '» te sale redonda.' : est === 2 ? 'Buen trabajo. Repítela otro día y vas a por la tercera estrella.' : 'La primera vez cuesta. Mañana tu voz ya lo recordará.'}</p>
       <p class="gana"><span>${icono('grano', 22)}${gana} semillas</span><span>${icono('onda', 22)}${min < 1 ? 'Menos de 1 min' : Math.round(min) + ' min'}</span></p></div>`;
     Sonido.piar('bien'); pie(['Continuar', () => nuevo ? pantallaRacha() : cerrar()]);

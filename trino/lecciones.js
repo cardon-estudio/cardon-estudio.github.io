@@ -178,18 +178,3 @@ const PRACTICAS = [
   { id: 'p-aire', nombre: 'Aire', texto: 'Respira y aguanta', min: 2, icono: 'aire', pasos: () => [{ t: 'respira', ciclo: [4, 4, 6], veces: 3 }, { t: 'aire', son: 's', meta: 15 }] },
   { id: 'p-rango', nombre: 'Mi rango', texto: 'Tu nota más grave y más aguda', min: 1, icono: 'cuerpo', pasos: () => [{ t: 'rango' }] },
 ];
-const REPERTORIO = [
-  { id: 'c-estrellita', nombre: 'Estrellita', pasos: () => [CANCIONES.estrellita1, CANCIONES.estrellita2] },
-  { id: 'c-martinillo', nombre: 'Martinillo', pasos: () => [CANCIONES.martinillo] },
-  { id: 'c-alegria', nombre: 'Himno de la alegría', pasos: () => [CANCIONES.alegria] },
-  { id: 'c-cumple', nombre: 'Cumpleaños feliz', pasos: () => [CANCIONES.cumple] },
-  { id: 'c-pollitos', nombre: 'Los pollitos dicen', pasos: () => [CANCIONES.pollitos] },
-  { id: 'c-cucaracha', nombre: 'La cucaracha', pasos: () => [CANCIONES.cucaracha] },
-  { id: 'c-noche', nombre: 'Noche de paz', pasos: () => [CANCIONES.noche] },
-  { id: 'c-jingle', nombre: 'Jingle Bells', pasos: () => [CANCIONES.jingle] },
-  { id: 'c-saints', nombre: 'When the Saints', pasos: () => [CANCIONES.saints] },
-  { id: 'c-gracia', nombre: 'Amazing Grace', pasos: () => [CANCIONES.gracia] },
-  { id: 'c-bella', nombre: 'Bella ciao', pasos: () => [CANCIONES.bella] },
-  { id: 'c-mangas', nombre: 'Greensleeves', pasos: () => [CANCIONES.mangas] },
-  { id: 'c-adios', nombre: 'Auld Lang Syne', pasos: () => [CANCIONES.adios] },
-];
